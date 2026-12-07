@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){var t='dark';try{t=localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nutrient recipe A/B test: K/N and K/Ca ratios (sample data)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f7;--surface:#fff;--ink:#16232a;--muted:#55666e;--line:#d3dde1;--accent:#00789a;--accent-ink:#fff;--soft:#dcecf1;--warn:#6b5210;--warn-bg:#f3ead1;
+  --rA:#7d8a95;--rB:#2a78d6;--rC:#eb6834;--rD:#1baf7a;--ok:#146b39;--ok-bg:#dff3e6;--bad:#b42f2f;--bad-bg:#f8dede;--mid:#7a5a00;--mid-bg:#f6ecd2;--shade:rgba(22,35,42,.045);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1f;--surface:#16252c;--ink:#e6eef1;--muted:#93a7ae;--line:#26383f;--accent:#3cc3e0;--accent-ink:#07202a;--soft:#1c3640;--warn:#e2c46e;--warn-bg:#2e2916;
+  --rA:#9aa8b2;--rB:#3987e5;--rC:#d95926;--rD:#199e70;--ok:#4ccc85;--ok-bg:#173a2a;--bad:#ff8a8a;--bad-bg:#3f2125;--mid:#e2c46e;--mid-bg:#3a3218;--shade:rgba(230,238,241,.05)}}
+:root[data-theme="dark"]{--bg:#0f1a1f;--surface:#16252c;--ink:#e6eef1;--muted:#93a7ae;--line:#26383f;--accent:#3cc3e0;--accent-ink:#07202a;--soft:#1c3640;--warn:#e2c46e;--warn-bg:#2e2916;
+  --rA:#9aa8b2;--rB:#3987e5;--rC:#d95926;--rD:#199e70;--ok:#4ccc85;--ok-bg:#173a2a;--bad:#ff8a8a;--bad-bg:#3f2125;--mid:#e2c46e;--mid-bg:#3a3218;--shade:rgba(230,238,241,.05)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 40px}
+.back{display:inline-block;margin-top:14px;font-size:.88rem;font-weight:500;text-decoration:none;color:var(--accent)}.back:hover,.back:focus-visible{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;padding:14px 0 10px}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem)}
+.tag{display:inline-block;font-size:.74rem;border-radius:999px;padding:1px 10px;background:var(--warn-bg);color:var(--warn);margin-left:8px;vertical-align:middle;font-family:"Instrument Sans",sans-serif;font-weight:500}
+.sub{color:var(--muted);margin:8px 0 0;max-width:92ch;font-size:.95rem}
+.theme,.seg button{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 11px;font-size:.88rem}
+.seg{display:inline-flex;gap:5px;flex-wrap:wrap}.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.panel h2{font-size:1.15rem;margin-bottom:3px}.panel h3{font-size:1rem;margin:14px 0 4px}.note{color:var(--muted);font-size:.86rem;margin:0 0 10px;max-width:106ch}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.recipes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.rc{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:10px 12px;font-size:.86rem}
+.rc b{font:700 1.05rem "Bricolage Grotesque",sans-serif;display:block}.rc span{color:var(--muted);display:block}
+.verdict{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px}
+.verdict h2{font-size:1.2rem;margin-bottom:6px}.verdict p{margin:0;max-width:110ch}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi span{display:block;font-size:.78rem;color:var(--muted)}.kpi b{display:block;font:700 1.45rem "Bricolage Grotesque",sans-serif;margin:2px 0 0}.kpi small{display:block;font-size:.76rem;color:var(--muted)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.g2>*{min-width:0}.g2>.panel{margin-top:0}
+svg{width:100%;height:auto;display:block;touch-action:pan-y}svg text{fill:var(--muted);font-size:12px;font-family:inherit}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin:2px 0 6px}.lg span{display:inline-flex;align-items:center;gap:6px}
+.ln{display:inline-block;width:18px;height:0;border-top:3px solid}.ln.d{border-top-style:dashed}.bx{display:inline-block;width:12px;height:12px;border-radius:3px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+#tip{position:absolute;z-index:20;pointer-events:none;display:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:8px 11px;font-size:.82rem;line-height:1.5;max-width:320px}
+#tip b:first-child{display:block;margin-bottom:2px}.mu{color:var(--muted)}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:.84rem}th,td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{background:var(--surface);color:var(--muted);font-weight:500}tbody tr:hover{background:var(--soft)}
+.badge{display:inline-block;border-radius:999px;padding:0 8px;font-size:.76rem;font-weight:500}
+.b-ok{color:var(--ok);background:var(--ok-bg)}.b-bad{color:var(--bad);background:var(--bad-bg)}.b-mid{color:var(--mid);background:var(--mid-bg)}
+.layout{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.layout .phc{border:1px solid var(--line);border-radius:10px;padding:8px}.layout .phc b{display:block;font-size:.82rem;margin-bottom:6px}
+.domes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.domes div{border-radius:6px;padding:5px 0;text-align:center;font-size:.78rem;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--c) 28%,var(--surface));border:2px solid var(--c)}
+.timeline{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px;margin:6px 0 4px}.timeline div{display:grid;place-items:center;font-size:.78rem;font-weight:500;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 4px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 18px;margin:6px 0 10px}
+.ctl label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:3px}.ctl input[type=range]{width:100%;accent-color:var(--accent)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:6px 0 10px}
+.out div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}.out span{display:block;font-size:.78rem;color:var(--muted)}.out b{font:700 1.3rem "Bricolage Grotesque",sans-serif}
+.msg{background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:s}
+.steps div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.85rem;color:var(--muted)}
+.steps b{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.95rem;margin-bottom:3px}.steps b::before{counter-increment:s;content:counter(s);flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.78rem}
+.notes{margin:12px 0 0;padding-left:20px;font-size:.88rem;max-width:112ch}.notes li{margin:4px 0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;border-radius:9px;padding:7px 14px;font-weight:500;font-size:.9rem}.btn.o{background:none;color:var(--accent);border:1px solid var(--accent)}
+footer{color:var(--muted);font-size:.84rem;margin-top:18px}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.g2,.recipes,.layout{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Back to portfolio</a>
+  <div class="top">
+    <div>
+      <h1>Nutrient recipe A/B test: K/N and K/Ca ratios<span class="tag">Sample data</span></h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <button class="theme" id="tb" type="button" aria-label="Switch light or dark theme">Theme</button>
+  </div>
+
+  <div class="recipes" id="recipes"></div>
+
+  <section class="verdict" aria-label="Result">
+    <h2 id="vh"></h2>
+    <p id="vp"></p>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="panel">
+    <h2>1. Trial design</h2>
+    <p class="note" id="dnote"></p>
+    <div class="layout" id="layout"></div>
+    <h3>Timeline</h3>
+    <div class="timeline" id="timeline"></div>
+    <h3>Randomization check: were the groups alike before the switch?</h3>
+    <p class="note" id="balnote"></p>
+    <div class="tw" id="baltab"></div>
+  </section>
+
+  <section class="panel">
+    <div class="ph"><div><h2>2. Weekly results by recipe</h2><p class="note">Average per dome each week. Grey bands: baseline (all domes on recipe A) and the plants' adjustment period. The analysis uses the unshaded weeks.</p></div>
+      <div><label for="msel" class="mu" style="font-size:.82rem;margin-right:6px">Metric</label><select id="msel"></select></div></div>
+    <div class="lg" id="wlg"></div>
+    <div id="weekly"></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Primary result: marketable yield against recipe A</h2>
+    <p class="note">Change in marketable yield (kg/m² per week) as a % of recipe A, with 95% confidence intervals, from three methods. The plain t-test compares trial weeks only. Difference-in-differences compares each dome's change from its own baseline. CUPED (ANCOVA) adjusts the trial mean for the baseline mean and the polyhouse, which is the pre-registered primary analysis.</p>
+    <div class="lg"><span><i class="bx" style="background:var(--muted);opacity:.45"></i>Plain t-test</span><span><i class="bx" style="background:var(--muted);opacity:.75"></i>Difference-in-differences</span><span><i class="bx" style="background:var(--ink)"></i>CUPED / ANCOVA (primary)</span></div>
+    <div id="forest"></div>
+    <div class="tw" id="primtab"></div>
+  </section>
+
+  <div class="g2">
+    <section class="panel">
+      <h2>4. Why the baseline matters</h2>
+      <p class="note" id="vrnote"></p>
+      <div id="prepost"></div>
+    </section>
+    <section class="panel">
+      <h2>Standard error of each comparison</h2>
+      <p class="note">Smaller is sharper. The baseline adjustment shrinks the error enough to detect recipe B's gain, which the plain t-test misses.</p>
+      <div id="sebar"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="ph"><div><h2>5. K/N × K/Ca factorial analysis</h2><p class="note">Two-way ANCOVA on the 2 × 2 design: the effect of each ratio, and whether one ratio changes the effect of the other (interaction). Adjusted means are at the average baseline and averaged over polyhouses.</p></div>
+      <div><label for="fsel" class="mu" style="font-size:.82rem;margin-right:6px">Metric</label><select id="fsel"></select></div></div>
+    <div class="g2" style="margin-top:4px">
+      <div><div class="lg"><span><i class="ln" style="border-color:var(--rB)"></i>K/Ca 1.2</span><span><i class="ln d" style="border-color:var(--rC)"></i>K/Ca 1.6</span></div><div id="inter"></div></div>
+      <div><div class="tw" id="anovatab"></div><div class="msg" id="anovanote"></div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>6. Secondary metrics and guardrails</h2>
+    <p class="note">CUPED estimates against recipe A, with 95% intervals and Holm-adjusted p-values (3 comparisons per metric). Guardrails use a one-sided non-inferiority test: a recipe passes only if the 95% bound rules out more than <b>+1.0 point of blossom-end rot</b> or <b>−1.5 points of marketable share</b>.</p>
+    <div class="tw" id="sectab"></div>
+  </section>
+
+  <div class="g2">
+    <section class="panel">
+      <h2>7. Bayesian view</h2>
+      <p class="note">Posterior distribution of each recipe's gain in marketable yield (flat prior, normal approximation). Dotted lines mark each recipe's break-even gain, the extra fruit needed to pay for the extra fertiliser.</p>
+      <div class="lg" id="blg"></div>
+      <div id="bayes"></div>
+      <div class="tw" id="bayestab"></div>
+    </section>
+    <section class="panel">
+      <h2>8. Why not stop early?</h2>
+      <p class="note" id="pknote"></p>
+      <div class="lg"><span><i class="ln" style="border-color:var(--rB)"></i>z for recipe B vs A, week by week</span><span><i class="ln d" style="border-color:var(--muted)"></i>Naive 1.96 line</span><span><i class="ln" style="border-color:var(--bad)"></i>O'Brien-Fleming boundary</span></div>
+      <div id="peek"></div>
+    </section>
+  </div>
+
+  <div class="g2">
+    <section class="panel">
+      <h2>9. Is the effect consistent?</h2>
+      <p class="note" id="hetnote"></p>
+      <div id="het"></div>
+    </section>
+    <section class="panel">
+      <h2>Model checks</h2>
+      <p class="note" id="asnote"></p>
+      <div class="g2" style="margin-top:0;gap:10px"><div><div class="mu" style="font-size:.8rem">Residuals against fitted</div><div id="rvf"></div></div><div><div class="mu" style="font-size:.8rem">Normal Q-Q</div><div id="qq"></div></div></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>10. Does it pay?</h2>
+    <p class="note" id="econote"></p>
+    <div class="tw" id="ecotab"></div>
+  </section>
+
+  <section class="panel">
+    <h2>11. Plan your own trial</h2>
+    <p class="note">How small a gain can a trial detect? Defaults come from this trial's dome-to-dome spread and the baseline correlation. The dome is the unit: more plants per dome do not add replicates.</p>
+    <div class="ctl">
+      <div><label for="pn">Domes per recipe: <b id="pnv"></b></label><input type="range" id="pn" min="2" max="24" step="1"></div>
+      <div><label for="pk">Test recipes against the control: <b id="pkv"></b></label><input type="range" id="pk" min="1" max="4" step="1"></div>
+      <div><label for="pr">Baseline correlation ρ: <b id="prv"></b></label><input type="range" id="pr" min="0" max="0.95" step="0.01"></div>
+      <div><label for="pcv">Dome-to-dome spread (CV): <b id="pcvv"></b></label><input type="range" id="pcv" min="0.02" max="0.2" step="0.005"></div>
+      <div><label for="pt">Gain you want to detect: <b id="ptv"></b></label><input type="range" id="pt" min="1" max="15" step="0.5"></div>
+      <div><label>Power</label><span class="seg" id="ppw"><button type="button" data-p="0.8" aria-pressed="true">80%</button><button type="button" data-p="0.9" aria-pressed="false">90%</button></span></div>
+    </div>
+    <div class="out" id="pout"></div>
+    <div class="lg"><span><i class="ln" style="border-color:var(--accent)"></i>With baseline (CUPED)</span><span><i class="ln d" style="border-color:var(--muted)"></i>Without baseline</span><span><i class="bx" style="background:var(--ok);opacity:.5"></i>Your target gain</span></div>
+    <div id="plan"></div>
+  </section>
+
+  <section class="panel">
+    <h2>How the analysis works</h2>
+    <p class="note">The full analysis is in Python (pandas, statsmodels, SciPy). It writes the results file that this page reads.</p>
+    <div class="steps" id="steps"></div>
+    <ul class="notes">
+      <li><b>The dome is the unit.</b> Weekly records are averaged per dome, so 32 domes give 32 data points per period. Treating plants or weeks as replicates would overstate certainty (pseudo-replication).</li>
+      <li><b>Pre-registered before looking:</b> one primary metric (marketable yield), the analysis window (weeks 10–16, after a 3-week adjustment), the model (CUPED/ANCOVA with polyhouse blocks), the guardrails and their margins, and Holm correction for comparing 3 recipes with the control.</li>
+      <li><b>Why CUPED works:</b> domes differ a lot, but a dome that yielded well before the switch also yields well after it (ρ = <span id="rho"></span>). Adjusting for the baseline removes that shared part, so the error shrinks by a factor of about √(1 − ρ²).</li>
+      <li><b>Factorial design:</b> testing both ratios at once in a 2 × 2 layout costs no extra domes, and it reveals interactions that one-at-a-time trials miss.</li>
+      <li><b>Guardrails are tested for non-inferiority,</b> not just "no significant difference", because a small trial can easily miss real harm.</li>
+      <li><b>Stopping rule:</b> results were checked once, at the planned end. Weekly peeking would need a group-sequential boundary like O'Brien-Fleming.</li>
+    </ul>
+    <div class="btns"><a class="btn" href="https://github.com/Yasharma9/YashaSharma_portfolio/tree/main/nutrition-ab-test">View the Python code</a><a class="btn o" href="https://github.com/Yasharma9/YashaSharma_portfolio/blob/main/nutrition-ab-test/results/results_by_metric.csv">All results as CSV</a></div>
+  </section>
+
+  <footer>All domes, recipes, prices and results on this page come from a seeded random generator. They are realistic in shape but do not come from any farm or company.</footer>
+</div>
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script id="data" type="application/json">{"metrics":{"mkt":{"label":"Marketable yield","unit":"kg/m² per week","dec":3,"higher_better":true,"role":"primary","control_post":0.4899,"control_pre":0.4565,"arms":{"B":{"raw":{"est":0.0202,"se":0.0164,"lo":-0.0156,"hi":0.0559,"p":0.2433,"df":12.3197},"did":{"est":0.0304,"se":0.0097,"lo":0.0093,"hi":0.0515,"p":0.0084,"df":12.6307},"cuped":{"est":0.0282,"se":0.0087,"lo":0.0102,"hi":0.0462,"p":0.0036,"df":24.0},"p_holm":0.0107,"pct":5.75,"pct_lo":2.08,"pct_hi":9.43,"cohen_d":0.85,"p_better":0.9994,"var_reduction":0.718,"dome_equiv":3.55},"C":{"raw":{"est":0.0096,"se":0.0176,"lo":-0.0283,"hi":0.0475,"p":0.5954,"df":13.4858},"did":{"est":0.0165,"se":0.0117,"lo":-0.0085,"hi":0.0415,"p":0.1793,"df":13.9274},"cuped":{"est":0.015,"se":0.0087,"lo":-0.0029,"hi":0.0329,"p":0.0967,"df":24.0},"p_holm":0.1934,"pct":3.06,"pct_lo":-0.59,"pct_hi":6.72,"cohen_d":0.45,"p_better":0.9581,"var_reduction":0.757,"dome_equiv":4.11},"D":{"raw":{"est":-0.0141,"se":0.0184,"lo":-0.0536,"hi":0.0254,"p":0.4563,"df":13.876},"did":{"est":0.0077,"se":0.0102,"lo":-0.0143,"hi":0.0296,"p":0.464,"df":13.3807},"cuped":{"est":0.003,"se":0.009,"lo":-0.0155,"hi":0.0216,"p":0.7375,"df":24.0},"p_holm":0.7375,"pct":0.62,"pct_lo":-3.16,"pct_hi":4.41,"cohen_d":0.09,"p_better":0.6327,"var_reduction":0.762,"dome_equiv":4.19}},"balance":{"by_recipe":{"A":{"pre":0.4565,"sd":0.0402},"B":{"pre":0.4463,"sd":0.0307,"smd":-0.292},"C":{"pre":0.4496,"sd":0.0332,"smd":-0.198},"D":{"pre":0.4347,"sd":0.0348,"smd":-0.625}},"anova_p":0.6569},"r_pre_post":0.781,"model_r2":0.799},"total":{"label":"Total yield","unit":"kg/m² per week","dec":3,"higher_better":true,"role":"secondary","control_post":0.5311,"control_pre":0.495,"arms":{"B":{"raw":{"est":0.0253,"se":0.0175,"lo":-0.0123,"hi":0.0629,"p":0.17,"df":13.5539},"did":{"est":0.0366,"se":0.0104,"lo":0.0139,"hi":0.0594,"p":0.0045,"df":11.436},"cuped":{"est":0.0345,"se":0.0099,"lo":0.0141,"hi":0.0549,"p":0.0019,"df":24.0},"p_holm":0.0056,"pct":6.5,"pct_lo":2.66,"pct_hi":10.33,"cohen_d":0.96,"p_better":0.9998,"var_reduction":0.681,"dome_equiv":3.13},"C":{"raw":{"est":0.0211,"se":0.0178,"lo":-0.0171,"hi":0.0593,"p":0.2552,"df":13.725},"did":{"est":0.0289,"se":0.0126,"lo":0.0018,"hi":0.0559,"p":0.0379,"df":13.9998},"cuped":{"est":0.0274,"se":0.0098,"lo":0.0071,"hi":0.0477,"p":0.0102,"df":24.0},"p_holm":0.0203,"pct":5.16,"pct_lo":1.34,"pct_hi":8.97,"cohen_d":0.76,"p_better":0.9974,"var_reduction":0.695,"dome_equiv":3.27},"D":{"raw":{"est":0.0008,"se":0.0196,"lo":-0.0413,"hi":0.0429,"p":0.967,"df":13.9416},"did":{"est":0.0244,"se":0.0114,"lo":-0.0001,"hi":0.0489,"p":0.0509,"df":13.2966},"cuped":{"est":0.02,"se":0.0102,"lo":-0.001,"hi":0.0409,"p":0.0611,"df":24.0},"p_holm":0.0611,"pct":3.76,"pct_lo":-0.19,"pct_hi":7.71,"cohen_d":0.56,"p_better":0.9753,"var_reduction":0.732,"dome_equiv":3.73}},"balance":{"by_recipe":{"A":{"pre":0.495,"sd":0.04},"B":{"pre":0.4837,"sd":0.0355,"smd":-0.301},"C":{"pre":0.4872,"sd":0.0373,"smd":-0.208},"D":{"pre":0.4714,"sd":0.0375,"smd":-0.628}},"anova_p":0.6543},"r_pre_post":0.766,"model_r2":0.773},"fw":{"label":"Average fruit weight","unit":"g","dec":1,"higher_better":true,"role":"secondary","control_post":111.5304,"control_pre":111.7063,"arms":{"B":{"raw":{"est":1.5554,"se":1.2056,"lo":-1.0313,"hi":4.142,"p":0.218,"df":13.9499},"did":{"est":0.7595,"se":0.7655,"lo":-0.8824,"hi":2.4014,"p":0.3379,"df":13.9917},"cuped":{"est":0.8948,"se":0.8356,"lo":-0.8297,"hi":2.6194,"p":0.2949,"df":24.0},"p_holm":0.5898,"pct":0.8,"pct_lo":-0.74,"pct_hi":2.35,"cohen_d":0.34,"p_better":0.8579,"var_reduction":0.52,"dome_equiv":2.08},"C":{"raw":{"est":1.8286,"se":1.4449,"lo":-1.2906,"hi":4.9478,"p":0.2277,"df":13.0999},"did":{"est":0.2536,"se":0.7837,"lo":-1.4273,"hi":1.9345,"p":0.7511,"df":13.9928},"cuped":{"est":0.5213,"se":0.8525,"lo":-1.2381,"hi":2.2807,"p":0.5466,"df":24.0},"p_holm":0.5898,"pct":0.47,"pct_lo":-1.11,"pct_hi":2.04,"cohen_d":0.2,"p_better":0.7296,"var_reduction":0.652,"dome_equiv":2.87},"D":{"raw":{"est":2.05,"se":1.2392,"lo":-0.6079,"hi":4.7079,"p":0.1203,"df":13.9999},"did":{"est":3.3354,"se":0.8405,"lo":1.5289,"hi":5.142,"p":0.0015,"df":13.6903},"cuped":{"est":3.1169,"se":0.8449,"lo":1.3731,"hi":4.8608,"p":0.0012,"df":24.0},"p_holm":0.0035,"pct":2.79,"pct_lo":1.23,"pct_hi":4.36,"cohen_d":1.17,"p_better":0.9999,"var_reduction":0.535,"dome_equiv":2.15}},"balance":{"by_recipe":{"A":{"pre":111.7063,"sd":2.6948},"B":{"pre":112.5021,"sd":2.6158,"smd":0.309},"C":{"pre":113.2812,"sd":2.0757,"smd":0.611},"D":{"pre":110.4208,"sd":2.8639,"smd":-0.498}},"anova_p":0.1716},"r_pre_post":0.706,"model_r2":0.698},"brix":{"label":"Brix","unit":"°Bx","dec":2,"higher_better":true,"role":"secondary","control_post":4.5939,"control_pre":4.6404,"arms":{"B":{"raw":{"est":0.2611,"se":0.0607,"lo":0.1309,"hi":0.3912,"p":0.0007,"df":13.9976},"did":{"est":0.2771,"se":0.0248,"lo":0.224,"hi":0.3303,"p":0.0,"df":13.9344},"cuped":{"est":0.274,"se":0.0286,"lo":0.215,"hi":0.333,"p":0.0,"df":24.0},"p_holm":0.0,"pct":5.96,"pct_lo":4.68,"pct_hi":7.25,"cohen_d":2.41,"p_better":1.0,"var_reduction":0.778,"dome_equiv":4.51},"C":{"raw":{"est":0.0682,"se":0.064,"lo":-0.0692,"hi":0.2056,"p":0.3047,"df":13.825},"did":{"est":0.1684,"se":0.032,"lo":0.099,"hi":0.2379,"p":0.0002,"df":12.3971},"cuped":{"est":0.1488,"se":0.0299,"lo":0.0871,"hi":0.2105,"p":0.0,"df":24.0},"p_holm":0.0,"pct":3.24,"pct_lo":1.9,"pct_hi":4.58,"cohen_d":1.31,"p_better":1.0,"var_reduction":0.782,"dome_equiv":4.58},"D":{"raw":{"est":0.2477,"se":0.0484,"lo":0.1408,"hi":0.3545,"p":0.0004,"df":10.7344},"did":{"est":0.3552,"se":0.0291,"lo":0.2924,"hi":0.4179,"p":0.0,"df":13.3133},"cuped":{"est":0.3341,"se":0.0301,"lo":0.272,"hi":0.3962,"p":0.0,"df":24.0},"p_holm":0.0,"pct":7.27,"pct_lo":5.92,"pct_hi":8.62,"cohen_d":2.93,"p_better":1.0,"var_reduction":0.614,"dome_equiv":2.59}},"balance":{"by_recipe":{"A":{"pre":4.6404,"sd":0.1338},"B":{"pre":4.6244,"sd":0.1548,"smd":-0.127},"C":{"pre":4.5402,"sd":0.1077,"smd":-0.798},"D":{"pre":4.5329,"sd":0.0977,"smd":-0.856}},"anova_p":0.2162},"r_pre_post":0.488,"model_r2":0.898},"stem":{"label":"Stem growth","unit":"cm per week","dec":1,"higher_better":null,"role":"secondary","control_post":21.3411,"control_pre":21.3313,"arms":{"B":{"raw":{"est":-0.6446,"se":0.5713,"lo":-1.8731,"hi":0.5838,"p":0.2786,"df":13.6277},"did":{"est":-0.4051,"se":0.3051,"lo":-1.0634,"hi":0.2533,"p":0.2069,"df":13.1558},"cuped":{"est":-0.4646,"se":0.271,"lo":-1.024,"hi":0.0948,"p":0.0994,"df":24.0},"p_holm":0.1988,"pct":-2.18,"pct_lo":-4.8,"pct_hi":0.44,"cohen_d":-0.45,"p_better":0.0433,"var_reduction":0.775,"dome_equiv":4.44},"C":{"raw":{"est":-1.0107,"se":0.5134,"lo":-2.1324,"hi":0.111,"p":0.0731,"df":11.7025},"did":{"est":-0.0795,"se":0.2324,"lo":-0.5817,"hi":0.4228,"p":0.7379,"df":12.9322},"cuped":{"est":-0.3108,"se":0.2837,"lo":-0.8964,"hi":0.2748,"p":0.2842,"df":24.0},"p_holm":0.2842,"pct":-1.46,"pct_lo":-4.2,"pct_hi":1.29,"cohen_d":-0.3,"p_better":0.1367,"var_reduction":0.695,"dome_equiv":3.27},"D":{"raw":{"est":-0.8071,"se":0.5759,"lo":-2.0449,"hi":0.4306,"p":0.1833,"df":13.7058},"did":{"est":-0.753,"se":0.302,"lo":-1.4042,"hi":-0.1017,"p":0.0266,"df":13.2492},"cuped":{"est":-0.7664,"se":0.2702,"lo":-1.324,"hi":-0.2089,"p":0.0091,"df":24.0},"p_holm":0.0273,"pct":-3.59,"pct_lo":-6.2,"pct_hi":-0.98,"cohen_d":-0.74,"p_better":0.0023,"var_reduction":0.78,"dome_equiv":4.54}},"balance":{"by_recipe":{"A":{"pre":21.3313,"sd":1.1961},"B":{"pre":21.0917,"sd":1.1691,"smd":-0.21},"C":{"pre":20.4,"sd":0.9704,"smd":-0.817},"D":{"pre":21.2771,"sd":1.2096,"smd":-0.048}},"anova_p":0.3528},"r_pre_post":0.84,"model_r2":0.799},"ber":{"label":"Blossom-end rot","unit":"% of fruit","dec":2,"higher_better":false,"role":"guardrail","control_post":1.8712,"control_pre":1.9098,"arms":{"B":{"raw":{"est":-0.135,"se":0.3244,"lo":-0.8639,"hi":0.5939,"p":0.6866,"df":9.4146},"did":{"est":0.3165,"se":0.1735,"lo":-0.0608,"hi":0.6938,"p":0.0927,"df":12.2325},"cuped":{"est":0.2108,"se":0.1595,"lo":-0.1183,"hi":0.54,"p":0.1986,"df":24.0},"p_holm":0.1986,"pct":11.27,"pct_lo":-6.32,"pct_hi":28.86,"cohen_d":0.36,"p_better":0.0931,"var_reduction":0.758,"dome_equiv":4.14,"guardrail":{"margin":1.0,"bound":0.4837,"status":"pass"}},"C":{"raw":{"est":2.0091,"se":0.1711,"lo":1.6418,"hi":2.3764,"p":0.0,"df":13.8985},"did":{"est":1.9312,"se":0.1663,"lo":1.571,"hi":2.2913,"p":0.0,"df":12.6644},"cuped":{"est":1.9494,"se":0.1525,"lo":1.6347,"hi":2.2642,"p":0.0,"df":24.0},"p_holm":0.0,"pct":104.18,"pct_lo":87.36,"pct_hi":121.0,"cohen_d":3.35,"p_better":0.0,"var_reduction":0.206,"dome_equiv":1.26,"guardrail":{"margin":1.0,"bound":2.2103,"status":"fail"}},"D":{"raw":{"est":3.0198,"se":0.2588,"lo":2.45,"hi":3.5896,"p":0.0,"df":10.9714},"did":{"est":2.7475,"se":0.1532,"lo":2.4177,"hi":3.0773,"p":0.0,"df":13.4393},"cuped":{"est":2.8112,"se":0.1549,"lo":2.4915,"hi":3.131,"p":0.0,"df":24.0},"p_holm":0.0,"pct":150.23,"pct_lo":133.14,"pct_hi":167.32,"cohen_d":4.83,"p_better":0.0,"var_reduction":0.642,"dome_equiv":2.79,"guardrail":{"margin":1.0,"bound":3.0763,"status":"fail"}}},"balance":{"by_recipe":{"A":{"pre":1.9098,"sd":0.3124},"B":{"pre":1.4583,"sd":0.7655,"smd":-0.789},"C":{"pre":1.9877,"sd":0.4406,"smd":0.136},"D":{"pre":2.1821,"sd":0.6564,"smd":0.476}},"anova_p":0.0996},"r_pre_post":0.611,"model_r2":0.967},"mktpct":{"label":"Marketable share","unit":"% of fruit","dec":2,"higher_better":true,"role":"guardrail","control_post":92.218,"control_pre":92.1694,"arms":{"B":{"raw":{"est":-0.5198,"se":0.7203,"lo":-2.0973,"hi":1.0577,"p":0.4849,"df":11.4671},"did":{"est":-0.6552,"se":0.3931,"lo":-1.5092,"hi":0.1988,"p":0.1207,"df":12.3247},"cuped":{"est":-0.6496,"se":0.3098,"lo":-1.2889,"hi":-0.0102,"p":0.0467,"df":24.0},"p_holm":0.0467,"pct":-0.7,"pct_lo":-1.4,"pct_hi":-0.01,"cohen_d":-0.51,"p_better":0.018,"var_reduction":0.815,"dome_equiv":5.41,"guardrail":{"margin":-1.5,"bound":-1.1796,"status":"pass"}},"C":{"raw":{"est":-1.783,"se":0.5235,"lo":-2.9057,"hi":-0.6603,"p":0.0043,"df":13.9998},"did":{"est":-1.9149,"se":0.3056,"lo":-2.5705,"hi":-1.2593,"p":0.0,"df":13.9722},"cuped":{"est":-1.9094,"se":0.3098,"lo":-2.5487,"hi":-1.2701,"p":0.0,"df":24.0},"p_holm":0.0,"pct":-2.07,"pct_lo":-2.76,"pct_hi":-1.38,"cohen_d":-1.49,"p_better":0.0,"var_reduction":0.65,"dome_equiv":2.86,"guardrail":{"margin":-1.5,"bound":-2.4393,"status":"fail"}},"D":{"raw":{"est":-2.7418,"se":0.5494,"lo":-3.9209,"hi":-1.5626,"p":0.0002,"df":13.8903},"did":{"est":-2.7907,"se":0.3122,"lo":-3.4604,"hi":-2.121,"p":0.0,"df":14.0},"cuped":{"est":-2.7887,"se":0.3094,"lo":-3.4273,"hi":-2.15,"p":0.0,"df":24.0},"p_holm":0.0,"pct":-3.02,"pct_lo":-3.72,"pct_hi":-2.33,"cohen_d":-2.18,"p_better":0.0,"var_reduction":0.683,"dome_equiv":3.15,"guardrail":{"margin":-1.5,"bound":-3.3181,"status":"fail"}}},"balance":{"by_recipe":{"A":{"pre":92.1694,"sd":0.8183},"B":{"pre":92.3048,"sd":1.5341,"smd":0.131},"C":{"pre":92.3012,"sd":0.7067,"smd":0.127},"D":{"pre":92.2183,"sd":0.8768,"smd":0.047}},"anova_p":0.9919},"r_pre_post":0.615,"model_r2":0.889}},"anova":{"mkt":[{"term":"K/N ratio","df":1.0,"ss":0.000524,"f":1.751,"p":0.19823,"eta_p":0.068},{"term":"K/Ca ratio","df":1.0,"ss":0.000189,"f":0.63,"p":0.43525,"eta_p":0.026},{"term":"Polyhouse (block)","df":3.0,"ss":0.002825,"f":3.145,"p":0.04367,"eta_p":0.282},{"term":"K/N × K/Ca","df":1.0,"ss":0.003219,"f":10.753,"p":0.00317,"eta_p":0.309},{"term":"Baseline (covariate)","df":1.0,"ss":0.015113,"f":50.483,"p":0.0,"eta_p":0.678},{"term":"Residual","df":24.0,"ss":0.007185,"f":null,"p":null,"eta_p":null}],"total":[{"term":"K/N ratio","df":1.0,"ss":0.001431,"f":3.742,"p":0.06493,"eta_p":0.135},{"term":"K/Ca ratio","df":1.0,"ss":0.000335,"f":0.877,"p":0.35839,"eta_p":0.035},{"term":"Polyhouse (block)","df":3.0,"ss":0.002334,"f":2.035,"p":0.1358,"eta_p":0.203},{"term":"K/N × K/Ca","df":1.0,"ss":0.003511,"f":9.182,"p":0.00578,"eta_p":0.277},{"term":"Baseline (covariate)","df":1.0,"ss":0.018309,"f":47.884,"p":0.0,"eta_p":0.666},{"term":"Residual","df":24.0,"ss":0.009177,"f":null,"p":null,"eta_p":null}],"fw":[{"term":"K/N ratio","df":1.0,"ss":21.748889,"f":7.898,"p":0.00969,"eta_p":0.248},{"term":"K/Ca ratio","df":1.0,"ss":14.681385,"f":5.331,"p":0.02987,"eta_p":0.182},{"term":"Polyhouse (block)","df":3.0,"ss":2.004264,"f":0.243,"p":0.86573,"eta_p":0.029},{"term":"K/N × K/Ca","df":1.0,"ss":5.032262,"f":1.827,"p":0.18904,"eta_p":0.071},{"term":"Baseline (covariate)","df":1.0,"ss":123.07053,"f":44.692,"p":0.0,"eta_p":0.651},{"term":"Residual","df":24.0,"ss":66.089732,"f":null,"p":null,"eta_p":null}],"brix":[{"term":"K/N ratio","df":1.0,"ss":0.420665,"f":129.009,"p":0.0,"eta_p":0.843},{"term":"K/Ca ratio","df":1.0,"ss":0.073831,"f":22.642,"p":8e-05,"eta_p":0.485},{"term":"Polyhouse (block)","df":3.0,"ss":0.005745,"f":0.587,"p":0.62925,"eta_p":0.068},{"term":"K/N × K/Ca","df":1.0,"ss":0.01571,"f":4.818,"p":0.03808,"eta_p":0.167},{"term":"Baseline (covariate)","df":1.0,"ss":0.271759,"f":83.343,"p":0.0,"eta_p":0.776},{"term":"Residual","df":24.0,"ss":0.078258,"f":null,"p":null,"eta_p":null}],"stem":[{"term":"K/N ratio","df":1.0,"ss":1.657396,"f":5.679,"p":0.02543,"eta_p":0.191},{"term":"K/Ca ratio","df":1.0,"ss":0.727261,"f":2.492,"p":0.12752,"eta_p":0.094},{"term":"Polyhouse (block)","df":3.0,"ss":0.787504,"f":0.899,"p":0.4559,"eta_p":0.101},{"term":"K/N × K/Ca","df":1.0,"ss":0.00015,"f":0.001,"p":0.98211,"eta_p":0.0},{"term":"Baseline (covariate)","df":1.0,"ss":18.931867,"f":64.87,"p":0.0,"eta_p":0.73},{"term":"Residual","df":24.0,"ss":7.004211,"f":null,"p":null,"eta_p":null}],"ber":[{"term":"K/N ratio","df":1.0,"ss":2.368671,"f":25.537,"p":4e-05,"eta_p":0.516},{"term":"K/Ca ratio","df":1.0,"ss":35.197155,"f":379.472,"p":0.0,"eta_p":0.941},{"term":"Polyhouse (block)","df":3.0,"ss":1.003912,"f":3.608,"p":0.02785,"eta_p":0.311},{"term":"K/N × K/Ca","df":1.0,"ss":0.771105,"f":8.314,"p":0.00817,"eta_p":0.257},{"term":"Baseline (covariate)","df":1.0,"ss":4.940801,"f":53.268,"p":0.0,"eta_p":0.689},{"term":"Residual","df":24.0,"ss":2.226073,"f":null,"p":null,"eta_p":null}],"mktpct":[{"term":"K/N ratio","df":1.0,"ss":4.675108,"f":12.21,"p":0.00187,"eta_p":0.337},{"term":"K/Ca ratio","df":1.0,"ss":32.778768,"f":85.611,"p":0.0,"eta_p":0.781},{"term":"Polyhouse (block)","df":3.0,"ss":4.658877,"f":4.056,"p":0.01825,"eta_p":0.336},{"term":"K/N × K/Ca","df":1.0,"ss":0.105223,"f":0.275,"p":0.60493,"eta_p":0.011},{"term":"Baseline (covariate)","df":1.0,"ss":26.384462,"f":68.911,"p":0.0,"eta_p":0.742},{"term":"Residual","df":24.0,"ss":9.189119,"f":null,"p":null,"eta_p":null}]},"cells":{"mkt":[{"KN":0,"KCA":0,"mean":0.4822,"lo":0.4702,"hi":0.4942},{"KN":0,"KCA":1,"mean":0.4972,"lo":0.4852,"hi":0.5092},{"KN":1,"KCA":0,"mean":0.5104,"lo":0.4984,"hi":0.5224},{"KN":1,"KCA":1,"mean":0.4853,"lo":0.4733,"hi":0.4972}],"total":[{"KN":0,"KCA":0,"mean":0.5224,"lo":0.5088,"hi":0.5359},{"KN":0,"KCA":1,"mean":0.5498,"lo":0.5362,"hi":0.5633},{"KN":1,"KCA":0,"mean":0.5569,"lo":0.5433,"hi":0.5704},{"KN":1,"KCA":1,"mean":0.5424,"lo":0.5288,"hi":0.5559}],"fw":[{"KN":0,"KCA":0,"mean":111.7556,"lo":110.6057,"hi":112.9055},{"KN":0,"KCA":1,"mean":112.2769,"lo":111.127,"hi":113.4268},{"KN":1,"KCA":0,"mean":112.6504,"lo":111.5005,"hi":113.8003},{"KN":1,"KCA":1,"mean":114.8725,"lo":113.7226,"hi":116.0224}],"brix":[{"KN":0,"KCA":0,"mean":4.5489,"lo":4.5094,"hi":4.5885},{"KN":0,"KCA":1,"mean":4.6977,"lo":4.6582,"hi":4.7373},{"KN":1,"KCA":0,"mean":4.8229,"lo":4.7833,"hi":4.8625},{"KN":1,"KCA":1,"mean":4.8831,"lo":4.8435,"hi":4.9226}],"stem":[{"KN":0,"KCA":0,"mean":21.1109,"lo":20.7366,"hi":21.4853},{"KN":0,"KCA":1,"mean":20.8001,"lo":20.4257,"hi":21.1744},{"KN":1,"KCA":0,"mean":20.6463,"lo":20.272,"hi":21.0207},{"KN":1,"KCA":1,"mean":20.3445,"lo":19.9701,"hi":20.7188}],"ber":[{"KN":0,"KCA":0,"mean":1.8519,"lo":1.6408,"hi":2.0629},{"KN":0,"KCA":1,"mean":3.8013,"lo":3.5902,"hi":4.0123},{"KN":1,"KCA":0,"mean":2.0627,"lo":1.8517,"hi":2.2738},{"KN":1,"KCA":1,"mean":4.6631,"lo":4.452,"hi":4.8741}],"mktpct":[{"KN":0,"KCA":0,"mean":92.2938,"lo":91.865,"hi":92.7226},{"KN":0,"KCA":1,"mean":90.3844,"lo":89.9556,"hi":90.8132},{"KN":1,"KCA":0,"mean":91.6442,"lo":91.2154,"hi":92.073},{"KN":1,"KCA":1,"mean":89.5051,"lo":89.0763,"hi":89.9339}]},"dome_pts":[[0.4471,0.4635,"C","P1-D1"],[0.4559,0.4797,"D","P1-D2"],[0.4604,0.4751,"A","P1-D3"],[0.4147,0.4397,"A","P1-D4"],[0.4155,0.486,"B","P1-D5"],[0.4947,0.5238,"C","P1-D6"],[0.5067,0.5565,"B","P1-D7"],[0.4379,0.4468,"D","P1-D8"],[0.4289,0.5184,"B","P2-D1"],[0.4286,0.4844,"D","P2-D2"],[0.4742,0.5248,"B","P2-D3"],[0.4902,0.5435,"A","P2-D4"],[0.4625,0.5206,"C","P2-D5"],[0.4703,0.5248,"C","P2-D6"],[0.5352,0.5404,"A","P2-D7"],[0.4852,0.5166,"D","P2-D8"],[0.4503,0.5046,"D","P3-D1"],[0.4028,0.5008,"C","P3-D2"],[0.4535,0.5169,"B","P3-D3"],[0.4264,0.4617,"A","P3-D4"],[0.4221,0.4782,"B","P3-D5"],[0.4215,0.4723,"A","P3-D6"],[0.4038,0.4544,"D","P3-D7"],[0.4605,0.507,"C","P3-D8"],[0.432,0.5149,"B","P4-D1"],[0.3704,0.4141,"D","P4-D2"],[0.4605,0.5162,"C","P4-D3"],[0.4557,0.4698,"A","P4-D4"],[0.4477,0.5163,"A","P4-D5"],[0.3982,0.4389,"C","P4-D6"],[0.4454,0.5055,"D","P4-D7"],[0.4373,0.4844,"B","P4-D8"]],"weekly":{"mkt":{"A":{"mean":[0.415,0.4417,0.4597,0.469,0.4803,0.4732,0.4718,0.477,0.4801,0.4901,0.4844,0.4919,0.484,0.4896,0.4874,0.5016],"se":[0.0215,0.0131,0.0149,0.0159,0.0127,0.0135,0.0206,0.0181,0.0152,0.0159,0.0133,0.0138,0.0153,0.0213,0.0161,0.0152]},"B":{"mean":[0.411,0.436,0.4474,0.4528,0.4575,0.4729,0.48,0.4932,0.5092,0.509,0.527,0.5066,0.4943,0.5074,0.5143,0.5117],"se":[0.0138,0.0114,0.0081,0.0112,0.0113,0.0196,0.016,0.0127,0.009,0.0122,0.0098,0.0093,0.0123,0.012,0.0109,0.0137]},"C":{"mean":[0.4164,0.4366,0.4544,0.4511,0.4668,0.4721,0.4928,0.4914,0.4984,0.493,0.4917,0.5043,0.497,0.4959,0.5031,0.5111],"se":[0.0118,0.0107,0.0146,0.013,0.0155,0.016,0.0186,0.0139,0.0146,0.0132,0.0135,0.015,0.0144,0.014,0.0123,0.0178]},"D":{"mean":[0.3982,0.4164,0.4269,0.4431,0.4549,0.4687,0.4732,0.4634,0.4688,0.4716,0.4799,0.4622,0.4822,0.4719,0.4852,0.4773],"se":[0.0128,0.0171,0.0123,0.0122,0.0161,0.0163,0.0183,0.0166,0.0184,0.0171,0.012,0.0143,0.0147,0.0154,0.0138,0.0153]}},"total":{"A":{"mean":[0.4502,0.4806,0.4977,0.5105,0.5184,0.5124,0.5123,0.5185,0.5224,0.5342,0.5238,0.5335,0.5233,0.53,0.5277,0.545],"se":[0.0211,0.0142,0.0147,0.0156,0.0123,0.0143,0.0191,0.0185,0.0163,0.018,0.0128,0.0151,0.0152,0.0218,0.0143,0.0158]},"B":{"mean":[0.4452,0.4715,0.4848,0.4915,0.4972,0.5118,0.5197,0.5375,0.5541,0.5565,0.5713,0.5541,0.5405,0.5564,0.5597,0.556],"se":[0.0147,0.0148,0.0101,0.0133,0.0131,0.0199,0.0179,0.0156,0.0114,0.0132,0.0114,0.0109,0.0135,0.0126,0.015,0.0147]},"C":{"mean":[0.451,0.4754,0.4896,0.4864,0.5037,0.5174,0.5392,0.5442,0.552,0.5474,0.5462,0.5553,0.5468,0.5503,0.5536,0.5655],"se":[0.0135,0.0119,0.017,0.0139,0.0157,0.0188,0.0218,0.0157,0.0161,0.0143,0.0123,0.0169,0.014,0.0151,0.013,0.0189]},"D":{"mean":[0.4325,0.4495,0.4632,0.48,0.4961,0.5072,0.5155,0.5161,0.5265,0.5268,0.5332,0.5186,0.5392,0.5298,0.5447,0.5311],"se":[0.0135,0.0184,0.0128,0.0131,0.0174,0.0181,0.0198,0.018,0.021,0.0191,0.0132,0.0157,0.019,0.0171,0.0173,0.0161]}},"fw":{"A":{"mean":[114.1375,110.5875,111.475,113.2125,111.2625,109.5625,114.0125,113.7125,111.55,111.625,111.525,111.0875,110.725,111.35,112.0875,112.3125],"se":[1.7178,1.7243,1.3681,0.9882,0.7181,1.8149,1.3013,1.0832,1.1416,1.639,1.3106,1.2941,1.2035,0.8884,1.0812,1.1675]},"B":{"mean":[113.5125,112.0875,112.4125,111.3125,113.05,112.6375,110.2625,113.1625,113.5625,112.2,113.0,111.525,115.9375,112.2375,113.5,113.2],"se":[1.4251,1.4873,1.445,1.5928,1.9853,1.8457,1.3814,1.1862,1.7169,2.0465,1.368,1.9214,1.333,1.1985,0.904,0.8824]},"C":{"mean":[112.5,113.8,112.9875,114.025,113.725,112.65,111.2375,113.3375,113.125,112.0375,114.1125,114.05,111.3375,113.1125,113.8375,115.025],"se":[0.9521,1.4213,1.3141,1.1992,1.2235,1.7507,0.5946,1.3837,1.4063,1.2927,1.1532,1.5008,1.7354,1.7653,1.4702,1.9155]},"D":{"mean":[110.6375,109.4375,109.55,111.3125,112.1625,109.425,111.3,112.425,113.2125,112.075,112.9625,112.8125,114.3875,113.5875,115.275,113.9625],"se":[0.6574,1.2884,2.0483,1.3712,1.3509,1.4966,1.0309,1.901,1.5081,1.3057,2.2564,1.7756,1.5955,0.8314,1.121,0.8205]}},"brix":{"A":{"mean":[4.6162,4.6162,4.6425,4.67,4.625,4.6725,4.6262,4.6562,4.62,4.6013,4.54,4.6262,4.6113,4.5537,4.5275,4.6975],"se":[0.0541,0.084,0.0604,0.0553,0.0646,0.0542,0.0787,0.0534,0.0344,0.0442,0.0459,0.0509,0.0751,0.0674,0.0461,0.0666]},"B":{"mean":[4.5888,4.6113,4.61,4.6825,4.6025,4.6513,4.7,4.8175,4.87,4.89,4.8975,4.8288,4.8662,4.8475,4.8262,4.8288],"se":[0.058,0.0738,0.0668,0.0678,0.0554,0.069,0.0704,0.0574,0.06,0.053,0.0731,0.0372,0.0682,0.0533,0.0538,0.0463]},"C":{"mean":[4.515,4.465,4.5062,4.5663,4.5888,4.6,4.6288,4.64,4.6638,4.7375,4.6887,4.6075,4.6275,4.615,4.6712,4.6875],"se":[0.0549,0.0364,0.0702,0.0515,0.0434,0.0562,0.0622,0.0535,0.0586,0.0622,0.0718,0.0664,0.0554,0.0411,0.0623,0.0567]},"D":{"mean":[4.4575,4.555,4.595,4.515,4.5263,4.5488,4.53,4.7562,4.8487,4.7888,4.8087,4.855,4.8537,4.8225,4.8575,4.905],"se":[0.0437,0.074,0.055,0.033,0.0427,0.0515,0.0286,0.0258,0.0277,0.0328,0.0519,0.0338,0.0599,0.0445,0.0553,0.0321]}},"stem":{"A":{"mean":[21.275,20.925,21.55,21.0,21.3,21.9375,20.85,21.1,21.05,20.85,21.2875,21.425,22.125,20.8625,21.725,21.1125],"se":[0.4872,0.8924,0.5189,0.7498,0.4964,0.362,0.6467,0.6176,0.5182,0.7578,0.6402,0.3736,0.7528,0.5688,0.5348,0.6084]},"B":{"mean":[20.225,20.7125,21.8375,21.5,21.0125,21.2625,20.95,21.9875,19.7625,20.6625,21.0125,20.1,20.725,20.8875,21.15,20.3375],"se":[0.5088,0.5601,0.5949,0.3162,0.4073,0.6925,0.5766,0.787,0.566,0.4747,0.393,0.5644,0.4644,0.7909,0.7921,0.4071]},"C":{"mean":[19.425,20.7125,20.85,20.375,20.6375,20.4,20.5,20.4875,20.85,20.375,20.6375,21.225,19.475,20.65,20.075,19.875],"se":[0.2555,0.6932,0.5241,0.5713,0.4594,0.5837,0.4536,0.465,0.4547,0.4148,0.4953,0.4712,0.6193,0.7038,0.5098,0.4021]},"D":{"mean":[21.825,21.1125,21.325,21.3875,21.05,20.9625,21.3625,20.8,20.3625,20.7875,19.9,20.5,20.275,20.9625,20.3875,20.925],"se":[0.5414,0.333,0.651,0.4134,0.5738,0.5484,0.5723,0.656,0.5421,0.3613,0.4547,0.5415,0.5358,0.603,0.8655,0.4191]}},"ber":{"A":{"mean":[1.8487,2.2763,1.8563,2.0188,1.5938,1.865,2.0175,1.605,1.4962,1.8137,1.61,1.88,1.7325,1.7662,2.1175,2.1787],"se":[0.1132,0.2457,0.3509,0.155,0.1547,0.2151,0.1327,0.302,0.1702,0.28,0.1742,0.2162,0.145,0.1334,0.3405,0.3593]},"B":{"mean":[1.2925,1.345,1.4363,1.39,1.6987,1.5875,1.7537,1.7012,1.8587,1.8462,1.4712,1.995,1.7612,1.915,1.345,1.82],"se":[0.3741,0.3676,0.3586,0.2303,0.3025,0.3193,0.3031,0.3554,0.1979,0.3367,0.358,0.3992,0.3431,0.3176,0.3483,0.3234]},"C":{"mean":[1.8613,1.905,1.8838,1.8738,1.9663,2.4362,2.8963,3.2412,3.9038,3.8487,4.0925,3.5025,3.655,4.0762,4.0075,3.98],"se":[0.2053,0.3384,0.3118,0.3817,0.2461,0.2354,0.2498,0.1678,0.2464,0.1847,0.2624,0.2453,0.2224,0.2517,0.2091,0.185]},"D":{"mean":[2.3687,1.8962,2.0913,2.3087,2.2725,2.155,2.7213,3.8838,4.9763,4.4525,4.645,5.4075,4.8312,5.0888,4.7862,5.0263],"se":[0.4411,0.2151,0.3112,0.2454,0.3949,0.2639,0.2605,0.3117,0.2809,0.2418,0.394,0.3672,0.3333,0.2947,0.494,0.161]}},"mktpct":{"A":{"mean":[92.0288,91.9163,92.3088,91.8287,92.6025,92.3312,91.9488,91.9613,91.9038,91.7788,92.4363,92.2175,92.4487,92.3438,92.2738,92.0275],"se":[0.7553,0.363,0.5163,0.5644,0.3678,0.2891,0.7596,0.6392,0.5733,0.2885,0.5544,0.6667,0.4542,0.3945,0.6867,0.4105]},"B":{"mean":[92.3212,92.5962,92.3263,92.1737,92.0438,92.3675,92.4087,91.8438,91.935,91.4675,92.2825,91.4525,91.465,91.1813,91.9963,92.0425],"se":[0.6155,0.8892,0.6982,0.428,0.424,0.7381,0.5174,0.7415,0.4797,0.6416,0.763,0.7289,0.6287,0.4688,0.7582,0.9281]},"C":{"mean":[92.3625,91.8713,92.8762,92.7488,92.6437,91.305,91.475,90.3175,90.3075,90.0613,89.98,90.83,90.8388,90.0975,90.8812,90.3563],"se":[0.3114,0.6843,0.5297,0.3375,0.396,0.4402,0.5016,0.5894,0.5632,0.5024,0.849,0.6025,0.5128,0.5386,0.4701,0.4334]},"D":{"mean":[92.08,92.6412,92.1475,92.3162,91.7025,92.4225,91.795,89.7812,89.05,89.5288,90.0337,89.1325,89.56,89.0863,89.1363,89.8563],"se":[0.7512,0.1768,0.4999,0.3761,0.5896,0.3737,0.3293,0.8238,0.5188,0.6622,0.7327,0.3786,0.5736,0.5086,0.4852,0.7191]}}},"weeks":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"week_start":["2026-08-03","2026-08-10","2026-08-17","2026-08-24","2026-08-31","2026-09-07","2026-09-14","2026-09-21","2026-09-28","2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-02","2026-11-09","2026-11-16"],"layout":[{"dome":"P1-D1","polyhouse":"P1","recipe":"C"},{"dome":"P1-D2","polyhouse":"P1","recipe":"D"},{"dome":"P1-D3","polyhouse":"P1","recipe":"A"},{"dome":"P1-D4","polyhouse":"P1","recipe":"A"},{"dome":"P1-D5","polyhouse":"P1","recipe":"B"},{"dome":"P1-D6","polyhouse":"P1","recipe":"C"},{"dome":"P1-D7","polyhouse":"P1","recipe":"B"},{"dome":"P1-D8","polyhouse":"P1","recipe":"D"},{"dome":"P2-D1","polyhouse":"P2","recipe":"B"},{"dome":"P2-D2","polyhouse":"P2","recipe":"D"},{"dome":"P2-D3","polyhouse":"P2","recipe":"B"},{"dome":"P2-D4","polyhouse":"P2","recipe":"A"},{"dome":"P2-D5","polyhouse":"P2","recipe":"C"},{"dome":"P2-D6","polyhouse":"P2","recipe":"C"},{"dome":"P2-D7","polyhouse":"P2","recipe":"A"},{"dome":"P2-D8","polyhouse":"P2","recipe":"D"},{"dome":"P3-D1","polyhouse":"P3","recipe":"D"},{"dome":"P3-D2","polyhouse":"P3","recipe":"C"},{"dome":"P3-D3","polyhouse":"P3","recipe":"B"},{"dome":"P3-D4","polyhouse":"P3","recipe":"A"},{"dome":"P3-D5","polyhouse":"P3","recipe":"B"},{"dome":"P3-D6","polyhouse":"P3","recipe":"A"},{"dome":"P3-D7","polyhouse":"P3","recipe":"D"},{"dome":"P3-D8","polyhouse":"P3","recipe":"C"},{"dome":"P4-D1","polyhouse":"P4","recipe":"B"},{"dome":"P4-D2","polyhouse":"P4","recipe":"D"},{"dome":"P4-D3","polyhouse":"P4","recipe":"C"},{"dome":"P4-D4","polyhouse":"P4","recipe":"A"},{"dome":"P4-D5","polyhouse":"P4","recipe":"A"},{"dome":"P4-D6","polyhouse":"P4","recipe":"C"},{"dome":"P4-D7","polyhouse":"P4","recipe":"D"},{"dome":"P4-D8","polyhouse":"P4","recipe":"B"}],"peeking":{"looks":[{"week":10,"z":1.921,"p":0.06667,"pct":5.59,"obf":5.452},{"week":11,"z":3.008,"p":0.00608,"pct":7.68,"obf":3.855},{"week":12,"z":2.675,"p":0.01326,"pct":6.52,"obf":3.148},{"week":13,"z":2.34,"p":0.02794,"pct":5.76,"obf":2.726},{"week":14,"z":2.538,"p":0.01804,"pct":5.75,"obf":2.438},{"week":15,"z":3.08,"p":0.00513,"pct":6.03,"obf":2.226},{"week":16,"z":3.231,"p":0.00357,"pct":5.75,"obf":2.061}],"naive":1.96,"obf_c":2.061,"naive_false_positive":0.166},"heterogeneity":{"by_polyhouse":[{"polyhouse":"P1","est":0.0453,"lo":0.0096,"hi":0.081,"pct":9.75},{"polyhouse":"P2","est":0.0279,"lo":-0.0078,"hi":0.0636,"pct":5.69},{"polyhouse":"P3","est":0.0196,"lo":-0.0161,"hi":0.0553,"pct":4.04},{"polyhouse":"P4","est":0.02,"lo":-0.0157,"hi":0.0557,"pct":4.08}],"interaction_p":0.8887,"interaction_f":0.446},"assumptions":{"shapiro_w":0.952,"shapiro_p":0.1605,"levene_p":0.7064,"resid_fitted":[[0.4818,-0.0183,"C"],[0.4768,0.0029,"D"],[0.4773,-0.0021,"A"],[0.4413,-0.0016,"A"],[0.4701,0.0159,"B"],[0.5193,0.0045,"C"],[0.5419,0.0147,"B"],[0.4626,-0.0158,"D"],[0.5045,0.0139,"B"],[0.4791,0.0053,"D"],[0.5401,-0.0153,"B"],[0.5246,0.0189,"A"],[0.5177,0.0028,"C"],[0.5239,0.0009,"C"],[0.56,-0.0196,"A"],[0.5237,-0.007,"D"],[0.4944,0.0102,"D"],[0.4689,0.0318,"C"],[0.522,-0.0051,"B"],[0.4724,-0.0107,"A"],[0.4973,-0.0191,"B"],[0.4686,0.0037,"A"],[0.4577,-0.0034,"D"],[0.5143,-0.0074,"C"],[0.5,0.0149,"B"],[0.4264,-0.0123,"D"],[0.5093,0.007,"C"],[0.4905,-0.0206,"A"],[0.4842,0.0322,"A"],[0.4603,-0.0213,"C"],[0.4855,0.02,"D"],[0.5042,-0.0198,"B"]],"qq":[[-2.067,-1.402],[-1.641,-1.356],[-1.396,-1.302],[-1.214,-1.288],[-1.065,-1.257],[-0.937,-1.205],[-0.822,-1.041],[-0.718,-1.004],[-0.621,-0.807],[-0.529,-0.704],[-0.441,-0.484],[-0.357,-0.462],[-0.275,-0.338],[-0.196,-0.22],[-0.117,-0.141],[-0.039,-0.107],[0.039,0.059],[0.117,0.186],[0.196,0.191],[0.275,0.24],[0.357,0.299],[0.441,0.351],[0.529,0.457],[0.621,0.673],[0.718,0.916],[0.822,0.963],[0.937,0.981],[1.065,1.042],[1.214,1.242],[1.396,1.316],[1.641,2.09],[2.067,2.113]]},"power":{"sd_post":0.0299,"rho":0.823,"mean_control":0.4899,"curve":[{"n":2,"raw":17.08,"cuped":9.69},{"n":3,"raw":13.94,"cuped":7.92},{"n":4,"raw":12.08,"cuped":6.86},{"n":5,"raw":10.8,"cuped":6.13},{"n":6,"raw":9.86,"cuped":5.6},{"n":7,"raw":9.13,"cuped":5.18},{"n":8,"raw":8.54,"cuped":4.85},{"n":9,"raw":8.05,"cuped":4.57},{"n":10,"raw":7.64,"cuped":4.34},{"n":11,"raw":7.28,"cuped":4.13},{"n":12,"raw":6.97,"cuped":3.96},{"n":13,"raw":6.7,"cuped":3.8},{"n":14,"raw":6.46,"cuped":3.66},{"n":15,"raw":6.24,"cuped":3.54},{"n":16,"raw":6.04,"cuped":3.43},{"n":17,"raw":5.86,"cuped":3.33},{"n":18,"raw":5.69,"cuped":3.23},{"n":19,"raw":5.54,"cuped":3.15},{"n":20,"raw":5.4,"cuped":3.07},{"n":21,"raw":5.27,"cuped":2.99},{"n":22,"raw":5.15,"cuped":2.92},{"n":23,"raw":5.04,"cuped":2.86},{"n":24,"raw":4.93,"cuped":2.8}],"alpha":0.05,"power":0.8},"economics":{"price":20.0,"acre_m2":4047,"season_weeks":30,"by_arm":{"B":{"extra_cost":0.12,"extra_revenue":0.56,"net":0.44,"net_lo":0.08,"net_hi":0.8,"p_net_pos":0.9945,"break_even_kg":0.006,"per_acre_season":53906.0},"C":{"extra_cost":0.08,"extra_revenue":0.3,"net":0.22,"net_lo":-0.14,"net_hi":0.58,"p_net_pos":0.8965,"break_even_kg":0.004,"per_acre_season":26710.0},"D":{"extra_cost":0.2,"extra_revenue":0.06,"net":-0.14,"net_lo":-0.51,"net_hi":0.23,"p_net_pos":0.2188,"break_even_kg":0.01,"per_acre_season":-16997.0}}},"decision":{"winner":"B","candidates":["B"]},"meta":{"generated_at":"2026-12-07T20:02:30","n_domes":32,"n_polyhouses":4,"domes_per_recipe":8,"weeks":16,"pre":[1,6],"post":[10,16],"adjustment":[7,9],"start":"2026-08-03","end":"2026-11-16","alpha":0.05,"dome_area":500.0,"recipes":{"A":{"kn":1.6,"kca":1.2,"cost":1.2},"B":{"kn":2.0,"kca":1.2,"cost":1.32},"C":{"kn":1.6,"kca":1.6,"cost":1.28},"D":{"kn":2.0,"kca":1.6,"cost":1.4}}}}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent),M=D.meta;
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+var RC={A:'var(--rA)',B:'var(--rB)',C:'var(--rC)',D:'var(--rD)'},ARMS=['B','C','D'];
+var RN={A:'A · current',B:'B · higher K/N',C:'C · higher K/Ca',D:'D · both higher'};
+var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fd(s){var d=new Date(s+'T00:00:00Z');return d.getUTCDate()+' '+MO[d.getUTCMonth()]}
+function nf(v,d){return (+v).toLocaleString('en-IN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function sg(v,d){return (v>=0?'+':'−')+nf(Math.abs(v),d)}
+function pv(p){return p<0.001?'< 0.001':nf(p,3)}
+function pc(v){return v>0.999?'> 99.9%':v<0.001?'< 0.1%':Math.round(v*100)+'%'}
+function esc(h){return String(h).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function sw(c){return '<i class="sw" style="background:'+c+'"></i>'}
+function rs(v){var a=Math.abs(v),t=a>=1e5?nf(a/1e5,2)+' lakh':nf(Math.round(a/100)*100);return (v<0?'−':'')+'₹'+t}
+var tip=$('#tip');
+function showTip(e,h){tip.innerHTML=h;tip.style.display='block';var r=tip.getBoundingClientRect(),x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tip.style.left=Math.max(4,x+scrollX)+'px';tip.style.top=Math.max(4,y+scrollY)+'px'}
+function hideTip(){tip.style.display='none'}
+function bind(host){host.querySelectorAll('[data-tip]').forEach(function(el){el.addEventListener('pointermove',function(e){showTip(e,el.getAttribute('data-tip'))});el.addEventListener('pointerleave',hideTip)})}
+function nice(lo,hi,n){var r=hi-lo||1,st=Math.pow(10,Math.floor(Math.log10(r/n))),e=r/n/st;st*=e>=7.5?10:e>=3.5?5:e>=1.5?2:1;var a=Math.floor(lo/st)*st,b=Math.ceil(hi/st)*st,t=[];for(var v=a;v<=b+st*1e-6;v+=st)t.push(+v.toFixed(8));return {lo:a,hi:b,t:t}}
+function W(host){return Math.max(300,host.clientWidth||760)}
+var MK=Object.keys(D.metrics),ME=D.metrics,P=ME.mkt;
+
+/* ---------- header, recipes, verdict ---------- */
+$('#sub').textContent='Does a different potassium balance in the nutrient recipe pay off? '+M.n_domes+' tomato domes in '+M.n_polyhouses+' polyhouses were randomly assigned to 4 recipes in a 2 × 2 design of K/N and K/Ca ratios, with '+M.pre[1]+' baseline weeks on the current recipe and a '+(M.post[1]-M.adjustment[0]+1)+'-week trial. The analysis tests every recipe against the current one, with the statistics laid out below.';
+$('#recipes').innerHTML='ABCD'.split('').map(function(r){var x=M.recipes[r];return '<div class="rc" style="--c:'+RC[r]+'"><b>Recipe '+r+(r==='A'?' (control)':'')+'</b><span>K/N '+x.kn.toFixed(1)+' · K/Ca '+x.kca.toFixed(1)+'</span><span>Fertiliser ₹'+nf(x.cost,2)+' per m² per week</span></div>'}).join('');
+var win=D.decision.winner,wa=P.arms[win]||null,eco=D.economics.by_arm;
+if(wa){
+  $('#vh').innerHTML='Recommendation: switch to recipe '+win+' ('+(M.recipes[win].kn>1.8?'K/N '+M.recipes[win].kn.toFixed(1):'')+(M.recipes[win].kca>1.4?' K/Ca '+M.recipes[win].kca.toFixed(1):'')+')';
+  var why=ARMS.filter(function(a){return a!==win}).map(function(a){var r=[],g=P.arms[a];
+      if(ME.ber.arms[a].guardrail.status!=='pass')r.push('blossom-end rot rose '+sg(ME.ber.arms[a].cuped.est,1)+' points, past the +1.0 guardrail');
+      if(g.p_holm>=M.alpha)r.push('its yield gain ('+sg(g.pct,1)+'%) is not significant after Holm correction (p = '+pv(g.p_holm)+')');
+      return 'recipe '+a+' is rejected: '+(r.length?r.join(', and '):'it is weaker than recipe '+win)});
+  $('#vp').innerHTML='Recipe '+win+' raised marketable yield by <b>'+sg(wa.pct,1)+'%</b> (95% CI '+sg(wa.pct_lo,1)+'% to '+sg(wa.pct_hi,1)+'%), clears the Holm-corrected significance test (p = '+pv(wa.p_holm)+') and both guardrails, and pays back its extra fertiliser cost. '+why.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1)}).join('. ')+'.';
+  var K=[['Gain in marketable yield',sg(wa.pct,1)+'%','95% CI '+sg(wa.pct_lo,1)+' to '+sg(wa.pct_hi,1)+'%'],['Holm-adjusted p-value',pv(wa.p_holm),'3 recipes tested against A'],['Probability '+win+' beats A',pc(wa.p_better),'Bayesian, flat prior'],
+    ['Net gain','₹'+nf(eco[win].net,2),'per m² per week after fertiliser'],['Per acre per season',rs(eco[win].per_acre_season),D.economics.season_weeks+' harvest weeks · '+pc(eco[win].p_net_pos)+' chance of profit']];
+  $('#kpis').innerHTML=K.map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><b>'+k[1]+'</b><small>'+k[2]+'</small></div>'}).join('');
+}else{$('#vh').textContent='Recommendation: keep recipe A';$('#vp').textContent='No test recipe passed the significance test and both guardrails.'}
+
+/* ---------- design ---------- */
+$('#dnote').textContent='Randomized complete block design: each polyhouse is a block of 8 domes, and within it 2 domes got each recipe at random. Blocking keeps polyhouse-to-polyhouse climate differences out of the recipe comparison. Domes are '+nf(M.dome_area)+' m².';
+var byP={};D.layout.forEach(function(d){(byP[d.polyhouse]=byP[d.polyhouse]||[]).push(d)});
+$('#layout').innerHTML=Object.keys(byP).sort().map(function(p){return '<div class="phc"><b>Polyhouse '+p.slice(1)+'</b><div class="domes">'+byP[p].map(function(d){return '<div style="--c:'+RC[d.recipe]+'" title="'+d.dome+': recipe '+d.recipe+'">'+d.recipe+'</div>'}).join('')+'</div></div>'}).join('');
+var ws=D.week_start,wk=M.weeks;
+var narrowT=innerWidth<640;$('#timeline').innerHTML=[[M.pre[0],M.pre[1],narrowT?'Baseline':'Baseline: all on A','var(--shade)','var(--ink)'],[M.adjustment[0],M.adjustment[1],narrowT?'Adjust':'Adjustment','var(--mid-bg)','var(--mid)'],[M.post[0],M.post[1],narrowT?'Analysis':'Analysis window','var(--accent)','var(--accent-ink)']].map(function(s){var n=s[1]-s[0]+1;return '<div style="flex:'+n+';background:'+s[3]+';color:'+s[4]+'" title="Weeks '+s[0]+'–'+s[1]+'">'+s[2]+(narrowT?'':' · wk '+s[0]+'–'+s[1])+'</div>'}).join('');
+var bal=P.balance;
+$('#balnote').innerHTML='Baseline marketable yield (weeks '+M.pre[0]+'–'+M.pre[1]+', before any recipe changed). An ANOVA across the 4 groups gives p = '+pv(bal.anova_p)+', and every standardized difference against A is small, so randomization produced comparable groups.';
+$('#baltab').innerHTML='<table><thead><tr><th>Recipe</th><th>Baseline mean (kg/m² per week)</th><th>SD across domes</th><th>Standardized difference vs A</th></tr></thead><tbody>'+'ABCD'.split('').map(function(r){var b=bal.by_recipe[r];return '<tr><td>'+sw(RC[r])+RN[r]+'</td><td>'+nf(b.pre,3)+'</td><td>'+nf(b.sd,3)+'</td><td>'+(r==='A'?'—':sg(b.smd,2))+'</td></tr>'}).join('')+'</tbody></table>';
+
+/* ---------- weekly ---------- */
+var sel=$('#msel'),fsel=$('#fsel');
+MK.forEach(function(k){[sel,fsel].forEach(function(s){var o=document.createElement('option');o.value=k;o.textContent=ME[k].label+' ('+ME[k].unit+')';s.appendChild(o)})});
+$('#wlg').innerHTML='ABCD'.split('').map(function(r){return '<span><i class="ln" style="border-color:'+RC[r]+'"></i>'+RN[r]+'</span>'}).join('');
+function drawWeekly(){var k=sel.value,m=ME[k],host=$('#weekly'),w=W(host),h=280,mg={l:52,r:12,t:12,b:30},iw=w-mg.l-mg.r,ih=h-mg.t-mg.b,S=D.weekly[k],n=wk,all=[];
+  'ABCD'.split('').forEach(function(r){S[r].mean.forEach(function(v){all.push(v)})});var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all),pad=(hi-lo)*.12,sc=nice(lo-pad,hi+pad,4);
+  function X(i){return mg.l+i*iw/(n-1)}function Y(v){return mg.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih}
+  var g='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Weekly '+esc(m.label)+' by recipe">';
+  g+='<rect x="'+X(0)+'" y="'+mg.t+'" width="'+(X(M.adjustment[1]-1)-X(0)+iw/(n-1)/2)+'" height="'+ih+'" fill="var(--shade)"/>';
+  g+='<text x="'+(X(M.pre[1]-1)/2+mg.l/2)+'" y="'+(mg.t+14)+'" text-anchor="middle">Baseline</text><text x="'+((X(M.adjustment[0]-1)+X(M.adjustment[1]-1))/2)+'" y="'+(mg.t+14)+'" text-anchor="middle">Adjust</text>';
+  sc.t.forEach(function(t){g+='<line x1="'+mg.l+'" x2="'+(w-mg.r)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="var(--line)"/><text x="'+(mg.l-7)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+nf(t,m.dec>2?2:m.dec)+'</text>'});
+  var st=w<560?3:1;for(var i=0;i<n;i+=st)g+='<text x="'+X(i)+'" y="'+(h-9)+'" text-anchor="middle">'+(i+1)+'</text>';
+  'ABCD'.split('').forEach(function(r){var v=S[r].mean;g+='<path d="M'+v.map(function(y,i){return X(i).toFixed(1)+' '+Y(y).toFixed(1)}).join('L')+'" fill="none" stroke="'+RC[r]+'" stroke-width="'+(r==='A'?2:2.4)+'"'+(r==='A'?' stroke-dasharray="5 4"':'')+' stroke-linejoin="round"/>'});
+  for(i=0;i<n;i++){g+='<rect x="'+(X(i)-iw/(n-1)/2)+'" y="'+mg.t+'" width="'+(iw/(n-1))+'" height="'+ih+'" fill="transparent" data-tip="'+esc('<b>Week '+(i+1)+' · '+fd(ws[i])+'</b>'+'ABCD'.split('').map(function(r){return '<div>'+sw(RC[r])+'Recipe '+r+': '+nf(S[r].mean[i],m.dec)+' <span class="mu">± '+nf(S[r].se[i],m.dec)+'</span></div>'}).join(''))+'"/>'}
+  host.innerHTML=g+'</svg>';bind(host)}
+sel.addEventListener('change',drawWeekly);
+
+/* ---------- forest ---------- */
+function forest(){var host=$('#forest'),w=W(host),rows=[];ARMS.forEach(function(a){var g=P.arms[a],c=P.control_post;
+    rows.push({arm:a,lab:'Plain t-test',e:g.raw.est/c*100,lo:g.raw.lo/c*100,hi:g.raw.hi/c*100,p:g.raw.p,op:.45});rows.push({arm:a,lab:'Diff-in-diff',e:g.did.est/c*100,lo:g.did.lo/c*100,hi:g.did.hi/c*100,p:g.did.p,op:.75});
+    rows.push({arm:a,lab:'CUPED / ANCOVA',e:g.pct,lo:g.pct_lo,hi:g.pct_hi,p:g.cuped.p,ph:g.p_holm,op:1,main:1})});
+  var lw=w<560?118:190,rw=w<560?0:110,h=rows.length*24+40,iw=w-lw-rw-16,mn=Math.min.apply(null,rows.map(function(r){return r.lo})),mx=Math.max.apply(null,rows.map(function(r){return r.hi})),sc=nice(Math.min(mn,-2),mx,5);
+  function X(v){return lw+(v-sc.lo)/(sc.hi-sc.lo)*iw}
+  var g='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Forest plot of recipe effects">';
+  sc.t.forEach(function(t){g+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="4" y2="'+(h-26)+'" stroke="var(--line)"/><text x="'+X(t)+'" y="'+(h-10)+'" text-anchor="middle">'+(t>0?'+':'')+t+'%</text>'});
+  g+='<line x1="'+X(0)+'" x2="'+X(0)+'" y1="4" y2="'+(h-26)+'" stroke="var(--muted)" stroke-width="1.5"/>';
+  rows.forEach(function(r,i){var y=10+i*24+(Math.floor(i/3))*0,yy=y+8;if(i%3===0){g+='<text x="0" y="'+(yy+4)+'" style="fill:var(--ink);font-weight:700">Recipe '+r.arm+'</text>'}
+    g+='<text x="'+(w<560?0:78)+'" y="'+(yy+4+(w<560&&i%3===0?14:0))+'" '+(w<560&&i%3===0?'style="display:none"':'')+'>'+(w<560?'':r.lab)+'</text>';
+    var c=RC[r.arm];g+='<line x1="'+X(r.lo)+'" x2="'+X(r.hi)+'" y1="'+yy+'" y2="'+yy+'" stroke="'+c+'" stroke-opacity="'+r.op+'" stroke-width="'+(r.main?3:2)+'" stroke-linecap="round"/>';
+    g+='<circle cx="'+X(r.e)+'" cy="'+yy+'" r="'+(r.main?6:4.5)+'" fill="'+(r.main?c:'var(--surface)')+'" stroke="'+c+'" stroke-opacity="'+r.op+'" stroke-width="2"/>';
+    if(rw)g+='<text x="'+(w-rw+8)+'" y="'+(yy+4)+'" style="fill:var(--ink)'+(r.main?';font-weight:700':'')+'">'+sg(r.e,1)+'% · p '+pv(r.p)+'</text>';
+    g+='<rect x="0" y="'+(yy-11)+'" width="'+w+'" height="22" fill="transparent" data-tip="'+esc('<b>Recipe '+r.arm+' vs A · '+r.lab+'</b><div>'+sg(r.e,1)+'% (95% CI '+sg(r.lo,1)+' to '+sg(r.hi,1)+'%)</div><div>p = '+pv(r.p)+(r.ph!=null?' · Holm-adjusted p = '+pv(r.ph):'')+'</div>')+'"/>'});
+  host.innerHTML=g+'</svg>';bind(host)}
+$('#primtab').innerHTML='<table><thead><tr><th>Recipe vs A</th><th>Estimate (kg/m²/wk)</th><th>Gain</th><th>95% CI</th><th>SE</th><th>p</th><th>Holm p</th><th>Cohen’s d</th><th>Plain t-test p</th><th>DiD p</th></tr></thead><tbody>'+ARMS.map(function(a){var g=P.arms[a];return '<tr><td>'+sw(RC[a])+RN[a]+'</td><td>'+sg(g.cuped.est,3)+'</td><td>'+sg(g.pct,1)+'%</td><td>'+sg(g.pct_lo,1)+' to '+sg(g.pct_hi,1)+'%</td><td>'+nf(g.cuped.se,4)+'</td><td>'+pv(g.cuped.p)+'</td><td><b>'+pv(g.p_holm)+'</b></td><td>'+nf(g.cohen_d,2)+'</td><td>'+pv(g.raw.p)+'</td><td>'+pv(g.did.p)+'</td></tr>'}).join('')+'</tbody></table>';
+
+/* ---------- pre/post scatter and SE bars ---------- */
+var bv=P.arms.B;
+$('#vrnote').innerHTML='Each dot is one dome: baseline yield across, trial yield up. Domes that started high stayed high (r = <b>'+nf(P.r_pre_post,2)+'</b> across all domes, ρ = <b>'+nf(D.power.rho,2)+'</b> within each recipe and polyhouse). CUPED uses that link and removed <b>'+pc(bv.var_reduction)+'</b> of the noise in the B vs A comparison, the same as running the trial with <b>'+nf(bv.dome_equiv,1)+'×</b> as many domes.';
+$('#rho').textContent=nf(D.power.rho,2)+' within each recipe and polyhouse';
+function prepost(){var host=$('#prepost'),w=Math.min(560,W(host)),h=Math.round(w*.72),mg={l:48,r:12,t:10,b:40},iw=w-mg.l-mg.r,ih=h-mg.t-mg.b;
+  var ds=D.dome_pts||[];var lo=1e9,hi=-1e9;ds.forEach(function(d){lo=Math.min(lo,d[0],d[1]);hi=Math.max(hi,d[0],d[1])});var sc=nice(lo-.02,hi+.02,4);
+  function X(v){return mg.l+(v-sc.lo)/(sc.hi-sc.lo)*iw}function Y(v){return mg.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih}
+  var g='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Baseline against trial yield per dome">';
+  sc.t.forEach(function(t){g+='<line x1="'+mg.l+'" x2="'+(w-mg.r)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="var(--line)"/><text x="'+(mg.l-6)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+nf(t,2)+'</text><text x="'+X(t)+'" y="'+(mg.t+ih+16)+'" text-anchor="middle">'+nf(t,2)+'</text>'});
+  g+='<text x="'+(mg.l+iw/2)+'" y="'+(h-4)+'" text-anchor="middle">Baseline marketable yield (kg/m² per week)</text>';
+  ds.forEach(function(d){g+='<circle cx="'+X(d[0]).toFixed(1)+'" cy="'+Y(d[1]).toFixed(1)+'" r="5.5" fill="'+RC[d[2]]+'" stroke="var(--surface)" stroke-width="1.5" data-tip="'+esc('<b>'+d[3]+' · recipe '+d[2]+'</b><div>Baseline '+nf(d[0],3)+' → trial '+nf(d[1],3)+' kg/m²/wk</div>')+'"/>'});
+  host.innerHTML='<div class="lg">'+'ABCD'.split('').map(function(r){return '<span><i class="bx" style="background:'+RC[r]+';border-radius:50%"></i>'+r+'</span>'}).join('')+'</div>'+g+'</svg>';bind(host)}
+function sebar(){var host=$('#sebar'),w=W(host),rows=[];ARMS.forEach(function(a){var g=P.arms[a];rows.push([a,'Plain t-test',g.raw.se,.45]);rows.push([a,'CUPED',g.cuped.se,1])});
+  var mx=Math.max.apply(null,rows.map(function(r){return r[2]})),lw=150,iw=w-lw-70,h=rows.length*26+8,g='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Standard errors">';
+  rows.forEach(function(r,i){var y=4+i*26,bw=r[2]/mx*iw;g+='<text x="0" y="'+(y+15)+'" style="fill:var(--ink)">Recipe '+r[0]+' · '+r[1]+'</text><rect x="'+lw+'" y="'+(y+3)+'" width="'+bw.toFixed(1)+'" height="16" rx="3" fill="'+RC[r[0]]+'" fill-opacity="'+r[3]+'"/><text x="'+(lw+bw+6)+'" y="'+(y+15)+'" style="fill:var(--ink)">'+nf(r[2],4)+'</text>'});
+  host.innerHTML=g+'</svg>'}
+
+/* ---------- factorial ---------- */
+function factorial(){var k=fsel.value,m=ME[k],cells=D.cells[k],host=$('#inter'),w=W(host),h=250,mg={l:52,r:20,t:14,b:34},iw=w-mg.l-mg.r,ih=h-mg.t-mg.b;
+  var vals=[];cells.forEach(function(c){vals.push(c.lo,c.hi)});var sc=nice(Math.min.apply(null,vals),Math.max.apply(null,vals),4);
+  function X(kn){return mg.l+iw*(.18+.64*kn)}function Y(v){return mg.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih}
+  var g='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Interaction plot">';
+  sc.t.forEach(function(t){g+='<line x1="'+mg.l+'" x2="'+(w-mg.r)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="var(--line)"/><text x="'+(mg.l-7)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+nf(t,m.dec>2?2:m.dec)+'</text>'});
+  g+='<text x="'+X(0)+'" y="'+(h-12)+'" text-anchor="middle">K/N 1.6</text><text x="'+X(1)+'" y="'+(h-12)+'" text-anchor="middle">K/N 2.0</text>';
+  [[0,'var(--rB)',''],[1,'var(--rC)',' stroke-dasharray="6 4"']].forEach(function(s){var c=cells.filter(function(x){return x.KCA===s[0]}).sort(function(a,b){return a.KN-b.KN});
+    g+='<path d="M'+X(0)+' '+Y(c[0].mean)+'L'+X(1)+' '+Y(c[1].mean)+'" stroke="'+s[1]+'" stroke-width="3" fill="none"'+s[2]+'/>';
+    c.forEach(function(x){var off=s[0]?6:-6;g+='<line x1="'+(X(x.KN)+off)+'" x2="'+(X(x.KN)+off)+'" y1="'+Y(x.lo)+'" y2="'+Y(x.hi)+'" stroke="'+s[1]+'" stroke-width="1.5"/><circle cx="'+(X(x.KN)+off)+'" cy="'+Y(x.mean)+'" r="5.5" fill="'+s[1]+'" stroke="var(--surface)" stroke-width="2" data-tip="'+esc('<b>K/N '+(x.KN?'2.0':'1.6')+', K/Ca '+(x.KCA?'1.6':'1.2')+' (recipe '+(x.KN?(x.KCA?'D':'B'):(x.KCA?'C':'A'))+')</b><div>Adjusted mean '+nf(x.mean,m.dec)+' '+m.unit+'</div><div class="mu">95% CI '+nf(x.lo,m.dec)+' to '+nf(x.hi,m.dec)+'</div>')+'"/>'})});
+  host.innerHTML=g+'</svg>';bind(host);
+  var order=['K/N ratio','K/Ca ratio','K/N × K/Ca','Baseline (covariate)','Polyhouse (block)','Residual'],A=D.anova[k].slice().sort(function(a,b){return order.indexOf(a.term)-order.indexOf(b.term)});
+  $('#anovatab').innerHTML='<table><thead><tr><th>Source ('+esc(m.label)+')</th><th>df</th><th>F</th><th>p</th><th>Partial η²</th></tr></thead><tbody>'+A.map(function(x){var s=x.p!=null&&x.p<0.05&&x.term.indexOf('K/')===0;return '<tr><td>'+(s?'<b>'+x.term+'</b>':x.term)+'</td><td>'+x.df+'</td><td>'+(x.f==null?'':nf(x.f,2))+'</td><td>'+(x.p==null?'':(s?'<b>'+pv(x.p)+'</b>':pv(x.p)))+'</td><td>'+(x.eta_p==null?'':nf(x.eta_p,2))+'</td></tr>'}).join('')+'</tbody></table>';
+  var t=function(n){return A.filter(function(x){return x.term===n})[0]},kn=t('K/N ratio'),kc=t('K/Ca ratio'),ix=t('K/N × K/Ca'),cl=function(x){return x.p<0.05?'significant (p = '+pv(x.p)+')':'not significant (p = '+pv(x.p)+')'};
+  $('#anovanote').innerHTML='<b>'+esc(m.label)+':</b> the K/N effect is '+cl(kn)+', the K/Ca effect is '+cl(kc)+', and the interaction is '+cl(ix)+'.'+(ix.p<0.05?' Non-parallel lines mean the gain from one ratio depends on the other.':'')+(k==='mkt'&&ix.p<0.05?' Raising K/N helps only while K/Ca stays at 1.2: with K/Ca at 1.6 the extra blossom-end rot cancels the gain.':'');
+}
+fsel.addEventListener('change',factorial);
+
+/* ---------- secondary + guardrails ---------- */
+(function(){var rows=MK.map(function(k){var m=ME[k];return '<tr><td>'+(m.role==='primary'?'<b>'+m.label+'</b> <span class="mu">primary</span>':m.label+(m.role==='guardrail'?' <span class="mu">guardrail</span>':''))+'<div class="mu" style="font-size:.76rem">'+m.unit+' · A: '+nf(m.control_post,m.dec)+'</div></td>'+ARMS.map(function(a){var g=m.arms[a],s=g.p_holm<0.05,gd=g.guardrail,bd='';
+    if(gd)bd=' <span class="badge '+(gd.status==='pass'?'b-ok':gd.status==='fail'?'b-bad':'b-mid')+'">'+(gd.status==='pass'?'✓ pass':gd.status==='fail'?'✗ fail':'? inconclusive')+'</span>';
+    var pp=m.unit.indexOf('%')===0?' pts':'';return '<td style="text-align:left">'+(s?'<b>':'')+sg(g.cuped.est,m.dec)+pp+(m.unit.indexOf('%')===0?'':' ('+sg(g.pct,1)+'%)')+(s?'</b>':'')+bd+'<div class="mu" style="font-size:.76rem">CI '+sg(g.cuped.lo,m.dec)+' to '+sg(g.cuped.hi,m.dec)+' · Holm p '+pv(g.p_holm)+'</div></td>'}).join('')+'</tr>'}).join('');
+  $('#sectab').innerHTML='<table><thead><tr><th>Metric</th>'+ARMS.map(function(a){return '<th style="text-align:left">'+sw(RC[a])+RN[a]+'</th>'}).join('')+'</tr></thead><tbody>'+rows+'</tbody></table>'})();
+
+/* ---------- bayes ---------- */
+$('#blg').innerHTML=ARMS.map(function(a){return '<span><i class="ln" style="border-color:'+RC[a]+'"></i>Recipe '+a+'</span>'}).join('');
+function bayes(){var host=$('#bayes'),w=W(host),h=230,mg={l:16,r:12,t:10,b:30},iw=w-mg.l-mg.r,ih=h-mg.t-mg.b,c=P.control_post;
+  var ps=ARMS.map(function(a){var g=P.arms[a];return {a:a,m:g.pct,s:g.cuped.se/c*100,be:eco[a].break_even_kg/c*100}});
+  var lo=Math.min.apply(null,ps.map(function(p){return p.m-3.5*p.s})),hi=Math.max.apply(null,ps.map(function(p){return p.m+3.5*p.s})),sc=nice(Math.min(lo,-2),hi,6),pk=0;
+  ps.forEach(function(p){pk=Math.max(pk,1/(p.s*Math.sqrt(2*Math.PI)))});
+  function X(v){return mg.l+(v-sc.lo)/(sc.hi-sc.lo)*iw}function Y(d){return mg.t+ih-d/pk*ih*.95}
+  var g='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Posterior distributions">';
+  sc.t.forEach(function(t){g+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+mg.t+'" y2="'+(mg.t+ih)+'" stroke="var(--line)"/><text x="'+X(t)+'" y="'+(h-10)+'" text-anchor="middle">'+(t>0?'+':'')+t+'%</text>'});
+  g+='<line x1="'+X(0)+'" x2="'+X(0)+'" y1="'+mg.t+'" y2="'+(mg.t+ih)+'" stroke="var(--muted)" stroke-width="1.5"/>';
+  ps.forEach(function(p){var path='',fill='';for(var i=0;i<=120;i++){var x=sc.lo+(sc.hi-sc.lo)*i/120,d=Math.exp(-.5*Math.pow((x-p.m)/p.s,2))/(p.s*Math.sqrt(2*Math.PI));path+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(d).toFixed(1)}
+    g+='<path d="'+path+'L'+X(sc.hi)+' '+Y(0)+'L'+X(sc.lo)+' '+Y(0)+'Z" fill="'+RC[p.a]+'" fill-opacity=".14"/><path d="'+path+'" fill="none" stroke="'+RC[p.a]+'" stroke-width="2.4"/>';
+    g+='<line x1="'+X(p.be)+'" x2="'+X(p.be)+'" y1="'+mg.t+'" y2="'+(mg.t+ih)+'" stroke="'+RC[p.a]+'" stroke-dasharray="2 3" stroke-width="1.5"/>'});
+  host.innerHTML=g+'</svg>';
+  $('#bayestab').innerHTML='<table><thead><tr><th>Recipe</th><th>P(better than A)</th><th>Break-even gain</th><th>P(pays for itself)</th></tr></thead><tbody>'+ARMS.map(function(a){return '<tr><td>'+sw(RC[a])+RN[a]+'</td><td>'+pc(P.arms[a].p_better)+'</td><td>'+sg(eco[a].break_even_kg/c*100,1)+'%</td><td>'+pc(eco[a].p_net_pos)+'</td></tr>'}).join('')+'</tbody></table>'}
+
+/* ---------- peeking ---------- */
+var PK=D.peeking;
+$('#pknote').innerHTML='If you check a running trial every week and stop the first time p < 0.05, false alarms rise from 5% to about <b>'+pc(PK.naive_false_positive)+'</b> over these '+PK.looks.length+' looks (simulated under "no effect"). A group-sequential O’Brien-Fleming boundary keeps the overall false-alarm rate at 5%: it demands strong evidence early and relaxes to '+nf(PK.looks[PK.looks.length-1].obf,2)+' at the end.';
+function peek(){var host=$('#peek'),w=W(host),h=230,mg={l:40,r:12,t:10,b:30},iw=w-mg.l-mg.r,ih=h-mg.t-mg.b,L=PK.looks,n=L.length;
+  var mx=Math.max.apply(null,L.map(function(l){return Math.max(l.z,l.obf)}))*1.08,sc=nice(0,mx,4);function X(i){return mg.l+i*iw/(n-1)}function Y(v){return mg.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih}
+  var g='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Sequential z statistics">';
+  sc.t.forEach(function(t){g+='<line x1="'+mg.l+'" x2="'+(w-mg.r)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="var(--line)"/><text x="'+(mg.l-6)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+t+'</text>'});
+  g+='<line x1="'+mg.l+'" x2="'+(w-mg.r)+'" y1="'+Y(PK.naive)+'" y2="'+Y(PK.naive)+'" stroke="var(--muted)" stroke-dasharray="6 4" stroke-width="1.5"/>';
+  g+='<path d="M'+L.map(function(l,i){return X(i)+' '+Y(l.obf)}).join('L')+'" fill="none" stroke="var(--bad)" stroke-width="2"/>';
+  g+='<path d="M'+L.map(function(l,i){return X(i)+' '+Y(l.z)}).join('L')+'" fill="none" stroke="var(--rB)" stroke-width="2.6"/>';
+  L.forEach(function(l,i){g+='<circle cx="'+X(i)+'" cy="'+Y(l.z)+'" r="4.5" fill="var(--rB)" stroke="var(--surface)" stroke-width="2" data-tip="'+esc('<b>After week '+l.week+'</b><div>z = '+nf(l.z,2)+' · p = '+pv(l.p)+' · gain '+sg(l.pct,1)+'%</div><div class="mu">Boundary '+nf(l.obf,2)+(l.z>l.obf?' · crossed':'')+'</div>')+'"/><text x="'+X(i)+'" y="'+(h-10)+'" text-anchor="middle">wk '+l.week+'</text>'});
+  host.innerHTML=g+'</svg>';bind(host)}
+
+/* ---------- heterogeneity + assumptions ---------- */
+var HT=D.heterogeneity;
+$('#hetnote').innerHTML='Recipe B against A within each polyhouse (2 domes each, so the intervals are wide). The recipe × polyhouse interaction test gives p = <b>'+pv(HT.interaction_p)+'</b>: no sign that the gain depends on the polyhouse.';
+function het(){var host=$('#het'),w=W(host),rows=HT.by_polyhouse,c=P.control_post,lw=110,iw=w-lw-90,h=rows.length*30+40;
+  var lo=Math.min.apply(null,rows.map(function(r){return r.lo/c*100})),hi=Math.max.apply(null,rows.map(function(r){return r.hi/c*100})),sc=nice(Math.min(lo,-2),hi,4);function X(v){return lw+(v-sc.lo)/(sc.hi-sc.lo)*iw}
+  var g='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Effect by polyhouse">';
+  sc.t.forEach(function(t){g+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="4" y2="'+(h-26)+'" stroke="var(--line)"/><text x="'+X(t)+'" y="'+(h-10)+'" text-anchor="middle">'+(t>0?'+':'')+t+'%</text>'});
+  g+='<line x1="'+X(0)+'" x2="'+X(0)+'" y1="4" y2="'+(h-26)+'" stroke="var(--muted)" stroke-width="1.5"/><line x1="'+X(P.arms.B.pct)+'" x2="'+X(P.arms.B.pct)+'" y1="4" y2="'+(h-26)+'" stroke="var(--rB)" stroke-dasharray="3 3"/>';
+  rows.forEach(function(r,i){var y=18+i*30,e=r.est/c*100;g+='<text x="0" y="'+(y+4)+'" style="fill:var(--ink)">Polyhouse '+r.polyhouse.slice(1)+'</text><line x1="'+X(r.lo/c*100)+'" x2="'+X(r.hi/c*100)+'" y1="'+y+'" y2="'+y+'" stroke="var(--rB)" stroke-width="2.5" stroke-linecap="round"/><circle cx="'+X(e)+'" cy="'+y+'" r="5.5" fill="var(--rB)" stroke="var(--surface)" stroke-width="2"/><text x="'+(w-82)+'" y="'+(y+4)+'" style="fill:var(--ink)">'+sg(e,1)+'%</text>'});
+  host.innerHTML=g+'</svg>'}
+var AS=D.assumptions;
+$('#asnote').innerHTML='Residuals of the primary model. Shapiro-Wilk normality test p = <b>'+pv(AS.shapiro_p)+'</b> and Levene equal-variance test p = <b>'+pv(AS.levene_p)+'</b>: no evidence against the model’s assumptions. The residuals scatter evenly around zero and follow the Q-Q line.';
+function scatter(host,pts,xl,yl,diag){var w=W(host),h=Math.round(w*.85),mg={l:38,r:8,t:8,b:22},iw=w-mg.l-mg.r,ih=h-mg.t-mg.b;
+  var xs=pts.map(function(p){return p[0]}),ys=pts.map(function(p){return p[1]}),sx=nice(Math.min.apply(null,xs),Math.max.apply(null,xs),3),sy=nice(Math.min.apply(null,ys),Math.max.apply(null,ys),3);
+  if(diag){var a=Math.min(sx.lo,sy.lo),b=Math.max(sx.hi,sy.hi);sx=nice(a,b,3);sy=sx}
+  function X(v){return mg.l+(v-sx.lo)/(sx.hi-sx.lo)*iw}function Y(v){return mg.t+ih-(v-sy.lo)/(sy.hi-sy.lo)*ih}
+  var g='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+xl+'">';
+  sy.t.forEach(function(t){g+='<line x1="'+mg.l+'" x2="'+(w-mg.r)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="var(--line)"/><text x="'+(mg.l-5)+'" y="'+(Y(t)+4)+'" text-anchor="end" style="font-size:10.5px">'+(Math.abs(t)<1?nf(t,2):nf(t,1))+'</text>'});
+  if(diag)g+='<line x1="'+X(sx.lo)+'" y1="'+Y(sx.lo)+'" x2="'+X(sx.hi)+'" y2="'+Y(sx.hi)+'" stroke="var(--muted)" stroke-dasharray="4 4"/>';else g+='<line x1="'+mg.l+'" x2="'+(w-mg.r)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--muted)" stroke-dasharray="4 4"/>';
+  pts.forEach(function(p){g+='<circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="4" fill="'+(p[2]?RC[p[2]]:'var(--accent)')+'" stroke="var(--surface)" stroke-width="1"/>'});
+  host.innerHTML=g+'</svg>'}
+
+/* ---------- economics ---------- */
+var E=D.economics;
+$('#econote').innerHTML='Extra revenue = gain in marketable yield × ₹'+E.price+' per kg. Extra cost = the recipe’s added fertiliser. Per-acre figures assume '+nf(E.acre_m2)+' m² and '+E.season_weeks+' harvest weeks. The probability of profit comes from 200,000 draws of the estimated gain.';
+$('#ecotab').innerHTML='<table><thead><tr><th>Recipe vs A</th><th>Extra fertiliser (₹/m²/wk)</th><th>Extra revenue (₹/m²/wk)</th><th>Net (₹/m²/wk)</th><th>95% CI</th><th>P(net > 0)</th><th>Net per acre per season</th></tr></thead><tbody>'+ARMS.map(function(a){var e=eco[a];return '<tr><td>'+sw(RC[a])+RN[a]+'</td><td>'+nf(e.extra_cost,2)+'</td><td>'+sg(e.extra_revenue,2)+'</td><td><b>'+sg(e.net,2)+'</b></td><td>'+sg(e.net_lo,2)+' to '+sg(e.net_hi,2)+'</td><td>'+pc(e.p_net_pos)+'</td><td>'+rs(e.per_acre_season)+'</td></tr>'}).join('')+'</tbody></table>';
+
+/* ---------- planner ---------- */
+var PW=D.power,cv0=PW.sd_post/PW.mean_control,pl={n:M.domes_per_recipe,k:3,r:+PW.rho,cv:+cv0.toFixed(3),t:5,pw:0.8};
+function zq(p){var a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-7.78489400243029e-3,-.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],d=[7.78469570904146e-3,.32246712907004,2.445134137143,3.75440866190742],q,r;
+  if(p<.02425){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+  if(p>1-.02425){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+  q=p-.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
+function mde(n,useB){var al=M.alpha/pl.k,zz=zq(1-al/2)+zq(pl.pw);return zz*pl.cv*Math.sqrt(useB?1-pl.r*pl.r:1)*Math.sqrt(2/n)*100}
+function need(useB){var al=M.alpha/pl.k,zz=zq(1-al/2)+zq(pl.pw);return Math.ceil(2*Math.pow(zz*pl.cv*Math.sqrt(useB?1-pl.r*pl.r:1)/(pl.t/100),2))}
+function planner(){$('#pnv').textContent=pl.n;$('#pkv').textContent=pl.k+(pl.k>1?' (Bonferroni α = '+nf(M.alpha/pl.k,3)+')':'');$('#prv').textContent=nf(pl.r,2);$('#pcvv').textContent=nf(pl.cv*100,1)+'%';$('#ptv').textContent='+'+nf(pl.t,1)+'%';
+  var mb=mde(pl.n,1),mr=mde(pl.n,0),nb=need(1),nr=need(0),tot=function(x){return x*(pl.k+1)};
+  $('#pout').innerHTML='<div><span>Smallest detectable gain, with baseline</span><b>'+nf(mb,1)+'%</b></div><div><span>Without baseline</span><b>'+nf(mr,1)+'%</b></div><div><span>Domes per recipe for +'+nf(pl.t,1)+'%, with baseline</span><b>'+nb+'</b> <span>'+tot(nb)+' domes in all</span></div><div><span>Without baseline</span><b>'+nr+'</b> <span>'+tot(nr)+' domes in all</span></div>';
+  var host=$('#plan'),w=W(host),h=240,mg={l:44,r:12,t:10,b:30},iw=w-mg.l-mg.r,ih=h-mg.t-mg.b,ns=[];for(var n=2;n<=24;n++)ns.push(n);
+  var mx=Math.min(40,Math.max(mde(2,0),pl.t*1.3)),sc=nice(0,mx,4);function X(n){return mg.l+(n-2)/22*iw}function Y(v){return mg.t+ih-Math.min(v,sc.hi)/sc.hi*ih}
+  var g='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Detectable gain by number of domes">';
+  sc.t.forEach(function(t){g+='<line x1="'+mg.l+'" x2="'+(w-mg.r)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="var(--line)"/><text x="'+(mg.l-6)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+t+'%</text>'});
+  [2,6,10,14,18,22].forEach(function(n){g+='<text x="'+X(n)+'" y="'+(h-10)+'" text-anchor="middle">'+n+' domes</text>'});
+  g+='<rect x="'+mg.l+'" y="'+Y(pl.t)+'" width="'+iw+'" height="'+(mg.t+ih-Y(pl.t))+'" fill="var(--ok)" fill-opacity=".08"/><line x1="'+mg.l+'" x2="'+(w-mg.r)+'" y1="'+Y(pl.t)+'" y2="'+Y(pl.t)+'" stroke="var(--ok)" stroke-width="1.5"/>';
+  g+='<path d="M'+ns.map(function(n){return X(n).toFixed(1)+' '+Y(mde(n,0)).toFixed(1)}).join('L')+'" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4"/>';
+  g+='<path d="M'+ns.map(function(n){return X(n).toFixed(1)+' '+Y(mde(n,1)).toFixed(1)}).join('L')+'" fill="none" stroke="var(--accent)" stroke-width="2.6"/>';
+  g+='<line x1="'+X(pl.n)+'" x2="'+X(pl.n)+'" y1="'+mg.t+'" y2="'+(mg.t+ih)+'" stroke="var(--ink)" stroke-dasharray="2 3"/><circle cx="'+X(pl.n)+'" cy="'+Y(mb)+'" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>';
+  host.innerHTML=g+'</svg>'}
+[['pn','n',parseInt],['pk','k',parseInt],['pr','r',parseFloat],['pcv','cv',parseFloat],['pt','t',parseFloat]].forEach(function(x){var el=$('#'+x[0]);el.value=pl[x[1]];el.addEventListener('input',function(){pl[x[1]]=x[2](el.value);planner()})});
+$$('#ppw button').forEach(function(b){b.addEventListener('click',function(){pl.pw=+b.dataset.p;$$('#ppw button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});planner()})});
+
+/* ---------- steps ---------- */
+$('#steps').innerHTML=[['Design','2 × 2 factorial in a randomized complete block design: '+M.n_domes+' domes, '+M.domes_per_recipe+' per recipe, blocked by polyhouse'],['Baseline','Weeks '+M.pre[0]+'–'+M.pre[1]+' on recipe A for every dome: a balance check and the CUPED covariate'],['Collect','Weekly harvest, marketable share, blossom-end rot, fruit weight, Brix and stem growth per dome'],
+  ['Analyse','ANCOVA per metric with Holm correction, plus t-test and DiD for comparison, and a two-way K/N × K/Ca ANOVA'],['Check','Guardrails (non-inferiority), assumptions, consistency across polyhouses, and the peeking risk'],['Decide','Bayesian probability of gain and of profit, then ₹ per m² and per acre']].map(function(s){return '<div><b>'+s[0]+'</b>'+s[1]+'</div>'}).join('');
+
+function render(){drawWeekly();forest();prepost();sebar();factorial();bayes();peek();het();scatter($('#rvf'),AS.resid_fitted,'Residuals against fitted values');scatter($('#qq'),AS.qq,'Normal Q-Q plot',true);planner()}
+render();
+var rz=0,lw0=innerWidth;addEventListener('resize',function(){if(innerWidth===lw0)return;lw0=innerWidth;clearTimeout(rz);rz=setTimeout(render,150)});
+var root=document.documentElement;$('#tb').addEventListener('click',function(){var n=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}});
+})();
+</script>
+</body>
+</html>
